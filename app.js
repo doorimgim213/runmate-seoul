@@ -197,39 +197,76 @@ async function detectGu(lat,lng){
   }
 }
 
-// ===== 크루 데이터 =====
+// ===== 번개런 데이터 =====
 const SEED = [
-  {id:1,type:"fixed",courseId:"banpo",name:"반포 퇴근런 7K",area:"서초구",spot:"반포한강공원 달빛광장",pace:360,distance:7,time:"저녁",when:"매주 화·목 20:00",vibes:["친목","뒤풀이","야경"],members:8,capacity:12,age:"25~34",host:"지훈",desc:"퇴근하고 반포대교 무지개분수 보면서 가볍게 7K! 끝나고 편의점 라면 한 그릇은 국룰."},
-  {id:2,type:"fixed",courseId:"yeouido",name:"여의도 서브4 트레이닝",area:"영등포구",spot:"여의나루역 2번 출구",pace:315,distance:12,time:"새벽",when:"매주 수 06:30",vibes:["기록향상","대회준비"],members:9,capacity:10,age:"27~38",host:"민서",desc:"춘천마라톤 서브4 목표 크루. 인터벌·템포런 위주로 진지하게 달려요."},
-  {id:3,type:"fixed",courseId:"mangwon",name:"망원 선셋 조깅",area:"마포구",spot:"망원한강공원 망원나들목",pace:450,distance:5,time:"주말",when:"매주 토 18:00",vibes:["초보환영","사진","친목"],members:5,capacity:15,age:"21~30",host:"하은",desc:"노을 맛집 망원에서 천천히 5K. 걷다 뛰다 해도 OK, 사진 찍어드려요 📸"},
-  {id:4,type:"fixed",courseId:"seoulforest",name:"서울숲 모닝런",area:"성동구",spot:"서울숲 군마상 앞",pace:390,distance:6,time:"새벽",when:"매주 월·수·금 07:00",vibes:["조용히","기록향상"],members:6,capacity:8,age:"26~35",host:"도윤",desc:"출근 전 상쾌하게. 말 없이 각자 페이스로 뛰고 커피 한 잔만 같이 해요."},
-  {id:5,type:"fixed",courseId:"namsan",name:"남산 업힐 챌린지",area:"중구",spot:"국립극장 앞",pace:330,distance:8,time:"주말",when:"격주 일 08:00",vibes:["기록향상","대회준비"],members:7,capacity:10,age:"25~35",host:"서준",desc:"남산 업힐로 하체 털기. 트레일·대회 준비하는 러너 환영."},
-  {id:6,type:"fixed",courseId:"seokchon",name:"석촌호수 런린이 모임",area:"송파구",spot:"석촌호수 롯데월드 입구",pace:480,distance:3,time:"저녁",when:"매주 월 19:30",vibes:["초보환영","친목"],members:11,capacity:16,age:"20~29",host:"유나",desc:"한 바퀴 2.5km! 러닝이 처음이어도 괜찮아요. 스트레칭부터 같이 알려드려요."},
-  {id:7,type:"fixed",courseId:"ttukseom",name:"뚝섬 나이트 10K",area:"광진구",spot:"뚝섬유원지역 2번 출구",pace:345,distance:10,time:"저녁",when:"매주 수 21:00",vibes:["야경","기록향상","뒤풀이"],members:10,capacity:12,age:"24~33",host:"태현",desc:"청담대교 야경 보면서 10K. 끝나고 치맥은 자율 참여!"},
-  {id:8,type:"fixed",courseId:"cheonggye",name:"청계천 점심런",area:"종로구",spot:"청계광장 소라탑",pace:420,distance:4,time:"저녁",when:"매주 화 12:10",vibes:["조용히","초보환영"],members:4,capacity:8,age:"26~36",host:"수아",desc:"광화문 직장인 점심 러닝. 4K 뛰고 샤워까지 1시간 컷."},
-  {id:9,type:"fixed",courseId:"olympic",name:"올림픽공원 LSD",area:"송파구",spot:"올림픽공원 평화의문",pace:400,distance:15,time:"주말",when:"매주 일 07:30",vibes:["대회준비","친목"],members:8,capacity:14,age:"27~39",host:"현우",desc:"천천히 오래 달리기(LSD). 하프·풀코스 준비하는 분들 같이 거리 늘려요."},
-  {id:10,type:"fixed",courseId:"yangjae",name:"양재천 벚꽃·단풍런",area:"강남구",spot:"양재천 영동1교",pace:420,distance:6,time:"주말",when:"매주 토 09:00",vibes:["사진","친목","초보환영"],members:7,capacity:12,age:"23~32",host:"지아",desc:"계절마다 예쁜 양재천 산책로. 러닝 후 브런치 가실 분!"},
-  {id:11,type:"fixed",courseId:"bukak",name:"북악 스카이웨이 크루",area:"성북구",spot:"한성대입구역 5번 출구",pace:300,distance:11,time:"새벽",when:"매주 토 06:00",vibes:["기록향상","대회준비","야경"],members:5,capacity:6,age:"25~35",host:"건우",desc:"팔각정까지 업힐 포함 고강도 코스. 상급자 위주로 진행해요."},
-  {id:12,type:"fixed",courseId:"jamsil",name:"잠실 한강 소셜런",area:"송파구",spot:"잠실한강공원 잠실나루",pace:375,distance:6,time:"저녁",when:"매주 금 20:00",vibes:["친목","뒤풀이","사진"],members:13,capacity:20,age:"22~31",host:"예린",desc:"불금엔 한강! 6K 뛰고 다같이 뒤풀이. 새 친구 사귀기 좋은 크루."},
-  {id:13,type:"fixed",courseId:"anyang",name:"안양천 마이페이스",area:"양천구",spot:"오목교 안양천 둔치",pace:440,distance:5,time:"저녁",when:"매주 목 20:30",vibes:["조용히","초보환영"],members:3,capacity:8,age:"24~34",host:"준호",desc:"부담 없이 각자 페이스대로. 서남권 러너들 모여요."},
-  {id:14,type:"fixed",courseId:"bulgwang",name:"불광천 런앤커피",area:"은평구",spot:"응암역 불광천 산책로",pace:410,distance:5,time:"주말",when:"매주 일 09:30",vibes:["친목","사진"],members:6,capacity:10,age:"21~30",host:"소율",desc:"불광천 따라 5K 뛰고 연신내 카페 투어 ☕"},
-  {id:15,type:"fixed",courseId:"dog",name:"경복궁 댕댕이런 크루",area:"종로구",spot:"광화문역 2번 출구",pace:450,distance:5,time:"주말",when:"매주 토 10:00",vibes:["사진","친목","초보환영"],members:9,capacity:15,age:"21~32",host:"가을",desc:"경복궁 담장을 따라 달리면 지도에 강아지 한 마리 완성! 고궁 야경 보며 뛰고 인증샷 남겨요 🐶"},
-  {id:16,type:"fixed",courseId:"potato",name:"여의도 고구마런 크루",area:"영등포구",spot:"여의나루역 2번 출구",pace:400,distance:9,time:"저녁",when:"매주 목 20:00",vibes:["사진","뒤풀이"],members:6,capacity:12,age:"24~34",host:"한결",desc:"여의도 섬 한 바퀴 9km. 다 뛰고 나면 지도에 고구마가 🍠 끝나고 군고구마 먹으러 가요"},
-  {id:17,type:"fixed",courseId:"heart",name:"연남 하트런",area:"마포구",spot:"홍대입구역 3번 출구",pace:430,distance:6,time:"주말",when:"매주 일 17:00",vibes:["사진","친목"],members:10,capacity:16,age:"20~30",host:"민지",desc:"연남동 골목을 하트 모양으로 💗 친구·연인 같이 오세요."},
-  // ---- 자유 코스 크루 ----
-  {id:101,type:"free",name:"주간 30K 각자런 인증방",area:"서울 전역",goal:30,pace:360,distance:7,time:"자유",when:"매주 일 21:00 인증 마감",vibes:["기록향상","친목"],members:18,capacity:30,age:"24~35",host:"다은",
-    desc:"코스는 자유! 서울 어디서든 각자 뛰고 기록을 인증해요. 일주일에 30km 같이 채워요.",
+  {id:1,type:"fixed",courseId:"banpo",name:"반포 퇴근런 7K",area:"서초구",spot:"반포한강공원 달빛광장",pace:360,distance:7,day:0,at:"20:00",vibes:["친목","뒤풀이","야경"],members:8,capacity:12,age:"25~34",host:"지훈",desc:"퇴근하고 반포대교 무지개분수 보면서 가볍게 7K! 끝나고 편의점 라면 한 그릇은 국룰."},
+  {id:2,type:"fixed",courseId:"yeouido",name:"여의도 서브4 트레이닝",area:"영등포구",spot:"여의나루역 2번 출구",pace:315,distance:12,day:1,at:"06:30",vibes:["기록향상","대회준비"],members:9,capacity:10,age:"27~38",host:"민서",desc:"서브4 목표 러너끼리 한 번 모여 인터벌·템포런 제대로 달려봐요."},
+  {id:3,type:"fixed",courseId:"mangwon",name:"망원 선셋 조깅",area:"마포구",spot:"망원한강공원 망원나들목",pace:450,distance:5,day:3,at:"17:30",vibes:["초보환영","사진","친목"],members:5,capacity:15,age:"21~30",host:"하은",desc:"노을 맛집 망원에서 천천히 5K. 걷다 뛰다 해도 OK, 사진 찍어드려요 📸"},
+  {id:4,type:"fixed",courseId:"seoulforest",name:"서울숲 모닝런",area:"성동구",spot:"서울숲 군마상 앞",pace:390,distance:6,day:2,at:"07:00",vibes:["조용히","기록향상"],members:6,capacity:8,age:"26~35",host:"도윤",desc:"출근 전 상쾌하게. 말 없이 각자 페이스로 뛰고 커피 한 잔만 같이 해요."},
+  {id:5,type:"fixed",courseId:"namsan",name:"남산 업힐 챌린지",area:"중구",spot:"국립극장 앞",pace:330,distance:8,day:4,at:"08:00",vibes:["기록향상","대회준비"],members:7,capacity:10,age:"25~35",host:"서준",desc:"남산 업힐로 하체 털기. 트레일·대회 준비하는 러너 환영."},
+  {id:6,type:"fixed",courseId:"seokchon",name:"석촌호수 런린이 모임",area:"송파구",spot:"석촌호수 롯데월드 입구",pace:480,distance:3,day:0,at:"19:30",vibes:["초보환영","친목"],members:11,capacity:16,age:"20~29",host:"유나",desc:"한 바퀴 2.5km! 러닝이 처음이어도 괜찮아요. 스트레칭부터 같이 알려드려요."},
+  {id:7,type:"fixed",courseId:"ttukseom",name:"뚝섬 나이트 10K",area:"광진구",spot:"뚝섬유원지역 2번 출구",pace:345,distance:10,day:1,at:"21:00",vibes:["야경","기록향상","뒤풀이"],members:10,capacity:12,age:"24~33",host:"태현",desc:"청담대교 야경 보면서 10K. 끝나고 치맥은 자율 참여!"},
+  {id:8,type:"fixed",courseId:"cheonggye",name:"청계천 점심런",area:"종로구",spot:"청계광장 소라탑",pace:420,distance:4,day:2,at:"12:10",vibes:["조용히","초보환영"],members:4,capacity:8,age:"26~36",host:"수아",desc:"광화문 직장인 점심 러닝. 4K 뛰고 샤워까지 1시간 컷."},
+  {id:9,type:"fixed",courseId:"olympic",name:"올림픽공원 LSD",area:"송파구",spot:"올림픽공원 평화의문",pace:400,distance:15,day:5,at:"07:30",vibes:["대회준비","친목"],members:8,capacity:14,age:"27~39",host:"현우",desc:"천천히 오래 달리기(LSD). 하프·풀코스 준비하는 분들 이번 주말 같이 거리 늘려요."},
+  {id:10,type:"fixed",courseId:"yangjae",name:"양재천 벚꽃·단풍런",area:"강남구",spot:"양재천 영동1교",pace:420,distance:6,day:4,at:"09:00",vibes:["사진","친목","초보환영"],members:7,capacity:12,age:"23~32",host:"지아",desc:"계절마다 예쁜 양재천 산책로. 러닝 후 브런치 가실 분!"},
+  {id:11,type:"fixed",courseId:"bukak",name:"북악 스카이웨이 새벽 번개",area:"성북구",spot:"한성대입구역 5번 출구",pace:300,distance:11,day:3,at:"06:00",vibes:["기록향상","대회준비","야경"],members:5,capacity:6,age:"25~35",host:"건우",desc:"팔각정까지 업힐 포함 고강도 코스. 상급자 위주로 진행해요."},
+  {id:12,type:"fixed",courseId:"jamsil",name:"잠실 한강 소셜런",area:"송파구",spot:"잠실한강공원 잠실나루",pace:375,distance:6,day:2,at:"20:00",vibes:["친목","뒤풀이","사진"],members:13,capacity:20,age:"22~31",host:"예린",desc:"불금엔 한강! 6K 뛰고 다같이 뒤풀이. 새 친구 사귀기 좋은 번개런."},
+  {id:13,type:"fixed",courseId:"anyang",name:"안양천 마이페이스",area:"양천구",spot:"오목교 안양천 둔치",pace:440,distance:5,day:1,at:"20:30",vibes:["조용히","초보환영"],members:3,capacity:8,age:"24~34",host:"준호",desc:"부담 없이 각자 페이스대로. 이번 한 번 같이 뛸 서남권 러너 모여요."},
+  {id:14,type:"fixed",courseId:"bulgwang",name:"불광천 런앤커피",area:"은평구",spot:"응암역 불광천 산책로",pace:410,distance:5,day:5,at:"09:30",vibes:["친목","사진"],members:6,capacity:10,age:"21~30",host:"소율",desc:"불광천 따라 5K 뛰고 연신내 카페 투어 ☕"},
+  {id:15,type:"fixed",courseId:"dog",name:"경복궁 댕댕이런 번개",area:"종로구",spot:"광화문역 2번 출구",pace:450,distance:5,day:3,at:"10:00",vibes:["사진","친목","초보환영"],members:9,capacity:15,age:"21~32",host:"가을",desc:"경복궁 담장을 따라 달리면 지도에 강아지 한 마리 완성! 고궁 야경 보며 뛰고 인증샷 남겨요 🐶"},
+  {id:16,type:"fixed",courseId:"potato",name:"여의도 고구마런 번개",area:"영등포구",spot:"여의나루역 2번 출구",pace:400,distance:9,day:1,at:"19:30",vibes:["사진","뒤풀이"],members:6,capacity:12,age:"24~34",host:"한결",desc:"여의도 섬 한 바퀴 9km. 다 뛰고 나면 지도에 고구마가 🍠 끝나고 군고구마 먹으러 가요"},
+  {id:17,type:"fixed",courseId:"heart",name:"연남 하트런",area:"마포구",spot:"홍대입구역 3번 출구",pace:430,distance:6,day:6,at:"17:00",vibes:["사진","친목"],members:10,capacity:16,age:"20~30",host:"민지",desc:"연남동 골목을 하트 모양으로 💗 친구·연인 같이 오세요."},
+  // ---- 자유 코스 챌린지 ----
+  {id:101,type:"free",name:"이번 주 30K 각자런 챌린지",area:"서울 전역",goal:30,pace:360,distance:7,day:5,at:"21:00",vibes:["기록향상","친목"],members:18,capacity:30,age:"24~35",host:"다은",
+    desc:"코스는 자유! 마감 전까지 서울 어디서든 각자 뛰고 인증해서 다 같이 30km 채우면 끝.",
     picks:[{u:"다은",c:"banpo",km:8.2},{u:"재민",c:"bukak",km:11},{u:"서연",c:"dog",km:5},{u:"민혁",custom:"중랑천",area:"노원구",km:7.4}]},
-  {id:102,type:"free",name:"마포 동네런 인증",area:"마포구",goal:15,pace:420,distance:5,time:"저녁",when:"매주 금 23:00 인증 마감",vibes:["친목","사진","초보환영"],members:9,capacity:20,age:"22~31",host:"지원",
-    desc:"마포구 동네 인증한 러너만! 각자 편한 동네 코스로 뛰고, 한 달에 한 번 망원에서 정모해요.",
+  {id:102,type:"free",name:"마포 동네런 인증 챌린지",area:"마포구",goal:15,pace:420,distance:5,day:2,at:"23:00",vibes:["친목","사진","초보환영"],members:9,capacity:20,age:"22~31",host:"지원",
+    desc:"마포구 동네 인증한 러너만! 마감 전까지 각자 동네 코스로 뛰고 인증하면 끝.",
     picks:[{u:"지원",c:"mangwon",km:5.1},{u:"하람",c:"heart",km:6},{u:"태윤",custom:"경의선숲길",area:"마포구",km:4.3}]},
-  {id:103,type:"free",name:"새벽 5시 클럽",area:"서울 전역",goal:20,pace:380,distance:5,time:"새벽",when:"매일 07:00 인증 마감",vibes:["조용히","기록향상"],members:14,capacity:25,age:"25~36",host:"승현",
-    desc:"각자 집 근처에서 새벽 러닝 후 인증샷. 출근 전 하루를 먼저 시작하는 사람들.",
+  {id:103,type:"free",name:"새벽 5시 3일 챌린지",area:"서울 전역",goal:20,pace:380,distance:5,day:3,at:"07:00",vibes:["조용히","기록향상"],members:14,capacity:25,age:"25~36",host:"승현",
+    desc:"3일 동안 각자 집 근처에서 새벽 러닝 후 인증샷. 3일 채우면 챌린지 성공!",
     picks:[{u:"승현",c:"cheonggye",km:5.8},{u:"나래",c:"yangjae",km:7},{u:"동하",c:"anyang",km:6.2}]},
-  {id:104,type:"free",name:"런린이 주 3회 챌린지",area:"서울 전역",goal:10,pace:480,distance:3,time:"자유",when:"매주 일 22:00 인증 마감",vibes:["초보환영","친목"],members:21,capacity:40,age:"20~29",host:"보람",
-    desc:"주 3회, 3km만 뛰어도 성공! 어디서 뛰든 상관없어요. 서로 응원하는 초보 러너 모임.",
+  {id:104,type:"free",name:"런린이 이번 주 3회 챌린지",area:"서울 전역",goal:10,pace:480,distance:3,day:6,at:"22:00",vibes:["초보환영","친목"],members:21,capacity:40,age:"20~29",host:"보람",
+    desc:"이번 주 안에 3km × 3번만 뛰면 성공! 어디서 뛰든 상관없어요. 초보끼리 서로 응원해요.",
     picks:[{u:"보람",c:"seokchon",km:2.5},{u:"채원",c:"seoulforest",km:3.2},{u:"우진",custom:"보라매공원",area:"동작구",km:3}]},
 ];
+
+// ===== 일회성 번개런 일정 =====
+// 기본 데이터는 '오늘 기준 day일 뒤 at 시각'에 한 번 열리는 번개런 (데모가 항상 다가오는 일정으로 보이도록)
+// 직접 연 번개런은 start(절대 시각)를 저장하고, 시간이 지나면 목록에서 사라져요.
+const KDAY = "일월화수목금토", HOUR = 36e5, RUN_LEN = 2*HOUR;
+const p2 = n => String(n).padStart(2,"0");
+function startOf(c){
+  if(c.start) return new Date(c.start);
+  const [h,m] = c.at.split(":").map(Number);
+  const d = new Date(); d.setHours(h,m,0,0); d.setDate(d.getDate()+c.day);
+  if(c.type!=="free" && d.getTime()+RUN_LEN < Date.now()) d.setDate(d.getDate()+1);
+  return d;
+}
+const endOf = c => c.type==="free" ? startOf(c) : new Date(startOf(c).getTime()+RUN_LEN);
+const isOver = c => Date.now() > endOf(c).getTime();
+const fmtDay = d => `${d.getMonth()+1}.${d.getDate()}(${KDAY[d.getDay()]})`;
+const fmtHM = d => `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+const fmtWhen = c => `${fmtDay(startOf(c))} ${fmtHM(startOf(c))}`;
+const ymd = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+function dayDiff(d){ const a=new Date(); a.setHours(0,0,0,0); const b=new Date(d); b.setHours(0,0,0,0); return Math.round((b-a)/864e5) }
+function relLabel(c){
+  const s = startOf(c), now = Date.now(), dd = dayDiff(s);
+  if(c.type==="free"){
+    if(now > s) return "마감";
+    return dd===0 ? `오늘 ${fmtHM(s)} 마감` : dd===1 ? "내일 마감" : `마감 D-${dd}`;
+  }
+  if(now >= s.getTime() && now < s.getTime()+RUN_LEN) return "🔥 진행 중";
+  if(s - now < HOUR) return `⏰ ${Math.max(1,Math.round((s-now)/6e4))}분 후 시작`;
+  return dd===0 ? `오늘 ${fmtHM(s)}` : dd===1 ? `내일 ${fmtHM(s)}` : `D-${dd} · ${fmtDay(s)}`;
+}
+const isSoon = c => !isOver(c) && dayDiff(startOf(c)) <= (c.type==="free"?1:0);
+// 시간대 분류(필터·매칭용)는 날짜·시간에서 자동 계산
+function timeCat(c){
+  if(c.type==="free") return "자유";
+  const d = startOf(c), dw = d.getDay();
+  return (dw===0||dw===6) ? "주말" : d.getHours() < 9 ? "새벽" : "저녁";
+}
 
 // ===== 상태 =====
 let custom = store.get("rm3_custom",[]);
@@ -262,13 +299,13 @@ const saveUser = () => store.set("rm3_user", user);
 function requireAuth(next){ verified() ? next() : openSignup(next) }
 function renderAuth(){
   const b = $("#myBtn");
-  if(verified()) b.innerHTML = `✅ <span class="hide-m">${esc(user.nick)} · </span>내 러닝 <span class="badge">${joined.length}</span>`;
+  if(verified()) b.innerHTML = `✅ <span class="hide-m">${esc(user.nick)} · </span>내 러닝 <span class="badge">${crews().filter(c=>isJoined(c)&&!isOver(c)).length}</span>`;
   else b.innerHTML = user?.phoneOk ? "인증 이어하기" : "가입 · 인증";
   b.classList.toggle("btn-primary", !verified());
 }
 
 // ===== 코스 카드 =====
-function crewCountOnCourse(id){ return crews().filter(x => x.courseId===id || (x.type==="free" && picksOf(x).some(p=>p.c===id))).length }
+function crewCountOnCourse(id){ return crews().filter(x => !isOver(x)).filter(x => x.courseId===id || (x.type==="free" && picksOf(x).some(p=>p.c===id))).length }
 function courseCard(c, {selectable=true, compact=false}={}){
   const on = state.courses.has(c.id);
   return `<div class="ccard ${on?"on":""}" ${selectable?`data-course="${c.id}" role="button" tabindex="0" aria-pressed="${on}"`:""}>
@@ -281,7 +318,7 @@ function courseCard(c, {selectable=true, compact=false}={}){
     ${selectable?'<span class="cc-check">✓</span>':""}
     <div class="cc-foot">
       <div class="cc-name-row"><span class="cc-name">${esc(c.name)}</span>${selectable&&!compact?`<button class="cc-map" data-map="${c.id}" aria-label="${esc(c.name)} 지도 보기">지도 ↗</button>`:""}</div>
-      <div class="cc-meta"><span class="cc-desc">📍 ${esc(c.area)} · ${esc(c.desc)}${c.oab?" (왕복)":""}</span>${selectable?`<span>크루 ${crewCountOnCourse(c.id)}</span>`:""}</div>
+      <div class="cc-meta"><span class="cc-desc">📍 ${esc(c.area)} · ${esc(c.desc)}${c.oab?" (왕복)":""}</span>${selectable?`<span>번개런 ${crewCountOnCourse(c.id)}</span>`:""}</div>
     </div>
   </div>`;
 }
@@ -293,12 +330,12 @@ function renderCourses(){
     : `<div class="empty dark-empty">아직 등록한 코스가 없어요.<br/>‘＋ 나만의 코스 등록’에서 지도에 직접 그리거나 GPX 파일을 올려보세요.</div>`;
   const sel = [...state.courses].map(courseById).filter(Boolean);
   $("#selectText").textContent = sel.length
-    ? `선택한 코스 ${sel.length}개 · ${sel.slice(0,2).map(c=>c.name).join(", ")}${sel.length>2?" 외":""} → 크루 ${filtered().length}개`
+    ? `선택한 코스 ${sel.length}개 · ${sel.slice(0,2).map(c=>c.name).join(", ")}${sel.length>2?" 외":""} → 번개런 ${filtered().length}개`
     : "코스를 눌러 선택해보세요 (여러 개 선택 가능)";
   $("#clearCourses").classList.toggle("hidden", !sel.length);
 }
 
-// ===== 크루 카드 =====
+// ===== 번개런 카드 =====
 function crewThumb(c){
   if(c.type==="free"){
     let ps = picksOf(c).slice(-3).map(pickCourse);
@@ -317,18 +354,18 @@ function card(c, match){
   const lv = level(c.pace);
   const lvClass = lv==="상급"?"coral":lv==="중급"?"blue":"lime";
   const free = c.type==="free";
-  const whenParts = c.when.split(" ");
+  const st = startOf(c);
   return `<article class="card" data-id="${c.id}" tabindex="0">
     ${match!=null?`<span class="match">매칭 ${match}%</span>`:""}
     ${crewThumb(c)}
     <div class="card-body">
-      <div class="card-top"><span class="chip">${esc(c.area)} · ${esc(c.time)}</span><span class="chip ${lvClass}">${lv}</span></div>
+      <div class="card-top"><span class="chip when ${isSoon(c)?"soon":""}">${relLabel(c)}</span><span class="chip ${lvClass}">${lv}</span></div>
       <h3>${esc(c.name)}</h3>
-      <p class="spot">${free ? (c.area==="서울 전역"?"🗺 서울 어디서든 각자 원하는 코스":`🏠 ${esc(c.area)} 동네 인증 러너 전용`) : `📍 ${esc(c.spot)}`}</p>
+      <p class="spot">${free ? (c.area==="서울 전역"?`🗺 서울 어디서든 각자 · ${fmtDay(st)} ${fmtHM(st)} 마감`:`🏠 ${esc(c.area)} 인증 러너 전용 · ${fmtDay(st)} 마감`) : `📍 ${esc(c.area)} · ${esc(c.spot)}`}</p>
       <div class="metrics">
         ${free
-          ? `<div><b>${c.goal}km</b><span>주간 목표</span></div><div><b>${fmtPace(c.pace)}</b><span>평균 페이스</span></div><div><b>${picksOf(c).length}곳</b><span>멤버 코스</span></div>`
-          : `<div><b>${fmtPace(c.pace)}</b><span>페이스/km</span></div><div><b>${c.distance}km</b><span>거리</span></div><div><b>${esc(whenParts.pop())}</b><span>${esc(whenParts.join(" ")||"일정")}</span></div>`}
+          ? `<div><b>${c.goal}km</b><span>함께 채울 목표</span></div><div><b>${fmtPace(c.pace)}</b><span>평균 페이스</span></div><div><b>${picksOf(c).length}곳</b><span>멤버 코스</span></div>`
+          : `<div><b>${fmtPace(c.pace)}</b><span>페이스/km</span></div><div><b>${c.distance}km</b><span>거리</span></div><div><b>${fmtHM(st)}</b><span>${fmtDay(st)}</span></div>`}
       </div>
       <div class="tags">${c.vibes.map(v=>`<span class="chip">#${esc(v)}</span>`).join("")}</div>
       <div class="cap">
@@ -342,12 +379,13 @@ function card(c, match){
 // ===== 필터 =====
 function filtered(){
   return crews().filter(c =>
+    !isOver(c) &&
     (c.type==="free" || courseById(c.courseId)) &&
     (!state.type || c.type===state.type) &&
     (!state.area || c.area===state.area || c.area==="서울 전역") &&
     (!state.pace || level(c.pace)===state.pace) &&
     (!state.dist || distBucket(c.distance)===state.dist) &&
-    (!state.time || c.time===state.time || c.time==="자유") &&
+    (!state.time || timeCat(c)===state.time || timeCat(c)==="자유") &&
     (!state.q || [c.name,c.spot,c.area,c.courseId&&courseById(c.courseId)?.name,...picksOf(c).map(pickName)].join(" ").includes(state.q)) &&
     [...state.vibes].every(v => c.vibes.includes(v)) &&
     (!state.courses.size || state.courses.has(c.courseId) || picksOf(c).some(p=>state.courses.has(p.c)))
@@ -356,16 +394,17 @@ function filtered(){
 
 function render(){
   let list = filtered();
-  if(state.sort==="soon") list.sort((a,b)=>left(a)-left(b));
+  if(state.sort==="soon") list.sort((a,b)=>startOf(a)-startOf(b));
+  if(state.sort==="seats") list.sort((a,b)=>left(a)-left(b));
   if(state.sort==="pace") list.sort((a,b)=>a.pace-b.pace);
   if(state.sort==="dist") list.sort((a,b)=>a.distance-b.distance);
-  $("#resultCount").textContent = `총 ${list.length}개 크루`;
+  $("#resultCount").textContent = `총 ${list.length}개 번개런`;
   $("#crewGrid").innerHTML = list.length ? list.map(c=>card(c)).join("")
-    : `<div class="empty">조건에 맞는 크루가 없어요 🥲<br/>필터를 바꾸거나 <a href="#create" style="color:var(--blue);font-weight:700">직접 크루를 만들어보세요</a></div>`;
+    : `<div class="empty">조건에 맞는 번개런이 없어요 🥲<br/>필터를 바꾸거나 <a href="#create" style="color:var(--blue);font-weight:700">직접 번개런을 열어보세요</a></div>`;
   $("#activeCourses").innerHTML = state.courses.size
     ? `<span style="font-size:13px;font-weight:600;color:var(--muted)">선택한 코스</span>` + [...state.courses].filter(courseById).map(id=>`<button class="ac-chip" data-rm="${id}">${esc(courseById(id).name)} ×</button>`).join("")
     : "";
-  $("#statCrews").textContent = crews().length;
+  $("#statCrews").textContent = crews().filter(c=>!isOver(c)).length;
   $("#statCourses").textContent = COURSES.length;
   renderAuth();
   renderCourses();
@@ -422,7 +461,7 @@ function mountRouteMap(el, coords){
 }
 function openCourse(id){
   const c = courseById(id); if(!c) return;
-  const list = crews().filter(x=>x.courseId===id);
+  const list = crews().filter(x=>x.courseId===id && !isOver(x)).sort((a,b)=>startOf(a)-startOf(b));
   const on = state.courses.has(id);
   openModal(`
     <div class="modal-map" id="courseMap"></div>
@@ -437,11 +476,11 @@ function openCourse(id){
       <span class="muted small" id="snapMsg">${c.mine ? "직접 등록한 코스예요." : c.art ? "실제로 달릴 수 있는 골목·도로를 따라 그린 GPS 아트 경로예요." : "OpenStreetMap 산책로·도로 데이터로 만든 실제 경로예요."}</span>
     </div>
     ${c.mine?"":hubNearHTML(c.coords)}
-    ${list.length?`<h4>이 코스에서 모이는 크루</h4><div class="feed">${list.map(x=>`<div class="feed-item link" data-open="${x.id}"><div><b>${esc(x.name)}</b><br/><small>${esc(x.when)} · ${fmtPace(x.pace)}/km · ${cur(x)}/${x.capacity}명</small></div><span>›</span></div>`).join("")}</div>`:""}
+    ${list.length?`<h4>이 코스에서 모이는 번개런</h4><div class="feed">${list.map(x=>`<div class="feed-item link" data-open="${x.id}"><div><b>${esc(x.name)}</b><br/><small>${relLabel(x)} · ${fmtPace(x.pace)}/km · ${cur(x)}/${x.capacity}명</small></div><span>›</span></div>`).join("")}</div>`:""}
     <button class="btn ${on?"btn-line":"btn-primary"} full" style="margin-top:18px" id="selCourse">${on?"선택 해제":"이 코스 선택하기"}</button>
   `, true);
   const mm = mountRouteMap($("#courseMap"), c.coords);
-  $("#selCourse").onclick = ()=>{toggleCourse(id); closeModal(); toast(state.courses.has(id)?`'${c.name}' 선택됨 · 크루 목록에 반영했어요`:"선택을 해제했어요")};
+  $("#selCourse").onclick = ()=>{toggleCourse(id); closeModal(); toast(state.courses.has(id)?`'${c.name}' 선택됨 · 번개런 목록에 반영했어요`:"선택을 해제했어요")};
   $("#modalBody").onclick = e=>{const o=e.target.closest("[data-open]"); if(o) openCrew(+o.dataset.open)};
   if($("#idealBtn")) $("#idealBtn").onclick = ()=>{
     if(!mm) return;
@@ -467,11 +506,11 @@ function coursePickerHTML(selected){
   return COURSES.map(c=>`<button type="button" class="mini ${selected===c.id?"on":""}" data-pick="${c.id}">${mapSVG(c)}<span>${esc(c.name)}</span></button>`).join("");
 }
 
-// ===== 크루 상세 =====
-function crewPickupTime(when){
-  const m = String(when).match(/(\d{1,2}):(\d{2})/); if(!m) return "";
-  let t = (+m[1])*60 + (+m[2]) - 30; t = Math.max(360, Math.min(1320, Math.round(t/30)*30));
-  return `${String(Math.floor(t/60)).padStart(2,"0")}:${t%60?"30":"00"}`;
+// ===== 번개런 상세 =====
+function crewPickup(c){
+  const d = new Date(startOf(c).getTime() - 30*6e4);
+  let t = d.getHours()*60 + d.getMinutes(); t = Math.max(360, Math.min(1320, Math.floor(t/30)*30));
+  return {date: ymd(d), time: `${p2(Math.floor(t/60))}:${t%60?"30":"00"}`};
 }
 function openCrew(id){
   const c = crews().find(x=>x.id===id); if(!c) return;
@@ -493,22 +532,22 @@ function openCrew(id){
            <li><span>참여 조건</span><span>${c.area==="서울 전역"?"서울 동네 인증 러너 누구나":`<b>${esc(c.area)}</b> 동네 인증 러너만`}</span></li>
            <li><span>주간 목표</span><span>${c.goal}km · 회당 ${c.distance}km 권장</span></li>
            <li><span>평균 페이스</span><span>${fmtPace(c.pace)}/km</span></li>
-           <li><span>인증</span><span>${esc(c.when)}</span></li>`
+           <li><span>기간</span><span>지금 ~ ${fmtWhen(c)} 마감 <b class="rel">${relLabel(c)}</b></span></li>`
         : `<li><span>코스</span><span>${esc(co.name)} · ${co.dist}km</span></li>
            <li><span>모이는 곳</span><span>${esc(c.spot)}</span></li>
-           <li><span>일정</span><span>${esc(c.when)}</span></li>
+           <li><span>일시</span><span>${fmtWhen(c)} <b class="rel">${relLabel(c)}</b><br/><small class="muted">한 번만 열리는 번개런 · 끝나면 목록에서 사라져요</small></span></li>
            <li><span>페이스 / 거리</span><span>${fmtPace(c.pace)}/km · ${c.distance}km</span></li>`}
       <li><span>주 연령대</span><span>${esc(c.age)}</span></li>
       <li><span>모집 현황</span><span>${cur(c)}/${c.capacity}명</span></li>
     </ul>
     <div class="tags" style="margin-bottom:16px">${c.vibes.map(v=>`<span class="chip">#${esc(v)}</span>`).join("")}</div>
-    ${free ? "" : hubNearHTML(co.coords, {time: crewPickupTime(c.when), note:`'${c.name}' 러닝 30분 전 픽업으로 맞춰뒀어요`})}
+    ${free || isOver(c) ? "" : hubNearHTML(co.coords, {...crewPickup(c), note:`'${c.name}' 시작 30분 전 픽업으로 맞춰뒀어요 (${fmtWhen(c)} 출발)`})}
     ${free ? `<h4>이번 주 멤버들이 달린 코스</h4><div class="feed">${feed}</div>` : ""}
-    <div class="host" style="margin-top:18px"><div class="avatar">${esc(c.host[0])}</div><div><b>${esc(c.host)}</b> <small class="muted">크루장</small><div class="vbadges"><span>✅ 본인인증</span><span>📍 ${esc(c.area==="서울 전역"?"서울":c.area)} 동네인증</span></div></div></div>
-    ${joinedNow
+    <div class="host" style="margin-top:18px"><div class="avatar">${esc(c.host[0])}</div><div><b>${esc(c.host)}</b> <small class="muted">호스트</small><div class="vbadges"><span>✅ 본인인증</span><span>📍 ${esc(c.area==="서울 전역"?"서울":c.area)} 동네인증</span></div></div></div>
+    ${isOver(c) ? `<p class="hint">🏁 이미 끝난 번개런이에요. 새로 열린 번개런을 찾아보세요!</p>` : joinedNow
       ? `${free&&myPicks[c.id]?`<p class="hint" style="margin:0 0 12px">내 코스: <b>${esc(pickName(myPicks[c.id]))}</b></p>`:""}<button class="btn btn-line full" id="cancelBtn">참가 취소하기</button>`
       : areaLocked
-      ? `<p class="hint warn">🏠 이 크루는 <b>${esc(c.area)}</b> 동네 인증 러너만 참여할 수 있어요. (내 동네: ${esc(user.area)})</p><button class="btn full" disabled>참여 불가</button>`
+      ? `<p class="hint warn">🏠 이 번개런은 <b>${esc(c.area)}</b> 동네 인증 러너만 참여할 수 있어요. (내 동네: ${esc(user.area)})</p><button class="btn full" disabled>참여 불가</button>`
       : `${free && verified() ? `<div class="free-pick">
             <p class="flabel">내가 달릴 코스 선택 <small class="muted">(서울 안에서 자유롭게)</small></p>
             <div class="picker" id="mPicker">${coursePickerHTML("")}<button type="button" class="mini custom" data-pick="custom">✏️ 직접 입력</button></div>
@@ -518,7 +557,7 @@ function openCrew(id){
             </div>
             <button type="button" class="linkbtn" id="mDraw">원하는 코스가 없나요? 지도에 직접 그리기 →</button>
           </div>` : ""}
-         ${verified() ? `<label style="font-size:13px;font-weight:600;display:block;margin-top:14px">크루장에게 한마디 (선택)<textarea id="joinMsg" rows="2" placeholder="예) 6분 페이스 유지 가능해요!"></textarea></label>`
+         ${verified() ? `<label style="font-size:13px;font-weight:600;display:block;margin-top:14px">호스트에게 한마디 (선택)<textarea id="joinMsg" rows="2" placeholder="예) 6분 페이스 유지 가능해요!"></textarea></label>`
                       : `<p class="hint">🔒 참가 신청은 <b>본인인증 + 서울 동네 인증</b>을 마친 러너만 할 수 있어요.</p>`}
          <p class="form-err" id="mErr"></p>
          <button class="btn btn-primary full" id="joinBtn" ${full?"disabled":""}>${full?"모집 마감":verified()?"참가 신청하기":"인증하고 참가하기"}</button>`}
@@ -745,7 +784,7 @@ function openSignup(next){
   // step 3
   openModal(`${ind(3)}
     <h3>러너 프로필</h3>
-    <p class="muted">크루원들에게 보여질 프로필이에요.</p>
+    <p class="muted">함께 달릴 러너들에게 보여질 프로필이에요.</p>
     <div class="form" style="border:0;padding:0;margin-top:18px">
       <label>닉네임<input id="pNick" maxlength="10" placeholder="예) 망원러너" value="${esc(user?.nick||"")}"/></label>
       <label>평소 페이스<select id="pPace"><option value="480">7:00/km 이상 (입문)</option><option value="420" selected>6~7분대</option><option value="360">5~6분대</option><option value="310">5분 이하</option></select></label>
@@ -775,10 +814,11 @@ function openMy(){
     </div>
     <div class="map-actions" style="margin-top:12px"><button class="btn btn-sm btn-line" id="reArea">📍 동네 다시 인증</button><button class="btn btn-sm btn-line" id="logout">로그아웃</button></div>
     ${rentalListHTML()}
-    <h4>참가 신청한 크루 ${mine.length}개</h4>
-    <div>${mine.length ? mine.map(c=>`<div class="my-item"><div><b>${esc(c.name)}</b><br/><small>${c.type==="free"?`🗺 내 코스: ${esc(myPicks[c.id]?pickName(myPicks[c.id]):"-")}`:`📍 ${esc(courseById(c.courseId)?.name||"")}`} · ${esc(c.when)}</small></div><button class="btn btn-sm btn-line" data-open="${c.id}">보기</button></div>`).join("")
-      : `<p class="empty" style="margin-top:4px">아직 신청한 크루가 없어요.<br/>코스를 고르거나 매칭 테스트로 시작해보세요!</p>`}</div>
-    ${custom.length?`<h4>내가 만든 크루</h4>${custom.map(c=>`<div class="my-item"><div><b>${esc(c.name)}</b><br/><small>${c.type==="free"?"🗺 자유 코스":"📍 "+esc(courseById(c.courseId)?.name||"")} · ${esc(c.when)}</small></div><button class="btn btn-sm btn-line" data-del="${c.id}">삭제</button></div>`).join("")}`:""}
+    <h4>다가오는 번개런 ${mine.filter(c=>!isOver(c)).length}개</h4>
+    <div>${mine.filter(c=>!isOver(c)).length ? mine.filter(c=>!isOver(c)).sort((a,b)=>startOf(a)-startOf(b)).map(c=>`<div class="my-item"><div><b>${esc(c.name)}</b><br/><small>${c.type==="free"?`🗺 내 코스: ${esc(myPicks[c.id]?pickName(myPicks[c.id]):"-")}`:`📍 ${esc(courseById(c.courseId)?.name||"")}`} · ${relLabel(c)}</small></div><button class="btn btn-sm btn-line" data-open="${c.id}">보기</button></div>`).join("")
+      : `<p class="empty" style="margin-top:4px">신청한 번개런이 없어요.<br/>코스를 고르거나 매칭 테스트로 시작해보세요!</p>`}</div>
+    ${mine.some(isOver)?`<h4>지난 번개런 🏁</h4>${mine.filter(isOver).map(c=>`<div class="my-item past"><div><b>${esc(c.name)}</b><br/><small>${fmtWhen(c)} · 완료</small></div></div>`).join("")}`:""}
+    ${custom.length?`<h4>내가 만든 번개런</h4>${custom.map(c=>`<div class="my-item"><div><b>${esc(c.name)}</b><br/><small>${c.type==="free"?"🗺 자유 코스":"📍 "+esc(courseById(c.courseId)?.name||"")} · ${isOver(c)?"종료":relLabel(c)}</small></div><button class="btn btn-sm btn-line" data-del="${c.id}">삭제</button></div>`).join("")}`:""}
     ${myCourses.length?`<h4>내가 등록한 코스</h4>${myCourses.map(c=>`<div class="my-item"><div><b>${esc(c.name)}</b><br/><small>${esc(c.area)} · ${(pathLen(c.coords)*(c.oab?2:1)/1000).toFixed(1)}km</small></div><button class="btn btn-sm btn-line" data-delc="${c.id}">삭제</button></div>`).join("")}`:""}
   `);
   $("#reArea").onclick=()=>{user={...user,areaAt:0};saveUser();openSignup(openMy)};
@@ -786,7 +826,7 @@ function openMy(){
   $("#modalBody").onclick = e=>{
     const o=e.target.closest("[data-open]"); if(o){openCrew(+o.dataset.open);return}
     const d=e.target.closest("[data-del]");
-    if(d){const id=+d.dataset.del;custom=custom.filter(c=>c.id!==id);joined=joined.filter(x=>x!==id);store.set("rm3_custom",custom);store.set("rm3_joined",joined);render();openMy();toast("크루를 삭제했어요");return}
+    if(d){const id=+d.dataset.del;custom=custom.filter(c=>c.id!==id);joined=joined.filter(x=>x!==id);store.set("rm3_custom",custom);store.set("rm3_joined",joined);render();openMy();toast("번개런을 삭제했어요");return}
     const dc=e.target.closest("[data-delc]");
     if(dc){const id=dc.dataset.delc;myCourses=myCourses.filter(c=>c.id!==id);store.set("rm3_courses",myCourses);state.courses.delete(id);rebuildCourses();render();renderPicker();openMy();toast("코스를 삭제했어요")}
   };
@@ -806,7 +846,7 @@ const QUESTIONS = [
   {key:"time",title:"언제 뛰는 게 좋아요?",opts:[
     {v:"새벽",t:"새벽·출근 전",s:"하루를 상쾌하게"},{v:"저녁",t:"평일 퇴근 후",s:"스트레스 해소"},
     {v:"주말",t:"주말",s:"여유롭게"},{v:"",t:"상관없어요",s:"언제든 OK"}]},
-  {key:"vibe",title:"어떤 분위기의 크루가 끌려요?",multi:true,opts:[
+  {key:"vibe",title:"어떤 분위기의 번개런이 끌려요?",multi:true,opts:[
     {v:"친목",t:"🙌 친목·새 친구",s:"같이 뛰고 수다도"},{v:"기록향상",t:"⏱ 기록향상",s:"훈련처럼 진지하게"},
     {v:"뒤풀이",t:"🍻 뒤풀이",s:"뛰고 나서가 진짜"},{v:"조용히",t:"🎧 조용히 각자",s:"부담 없는 느슨함"},
     {v:"사진",t:"📸 사진·풍경",s:"인생샷 남기기"},{v:"초보환영",t:"🌱 초보 환영",s:"천천히 배우고 싶어요"}]},
@@ -838,13 +878,13 @@ function score(c,a){
   const distS = Math.max(0, 1 - Math.abs(c.distance-a.dist)/8);
   const co = c.type==="fixed" ? courseById(c.courseId) : null;
   const courseS = c.type==="free" ? (a.cat==="자유"?1:0.5) : (co?.cat===a.cat?1:a.cat==="자유"?0.4:0.2);
-  const timeS = !a.time || c.time===a.time ? 1 : c.time==="자유" ? 0.9 : 0.3;
+  const timeS = !a.time || timeCat(c)===a.time ? 1 : timeCat(c)==="자유" ? 0.9 : 0.3;
   const vibeS = a.vibe.length ? a.vibe.filter(v=>c.vibes.includes(v)).length/a.vibe.length : 1;
   return Math.round(55 + 45*(paceS*.35 + distS*.2 + courseS*.15 + timeS*.15 + vibeS*.15));
 }
 function showResult(){
   const a = quiz.ans;
-  lastResult = crews().filter(c=>c.type==="free"||courseById(c.courseId)).map(c=>({id:c.id,s:score(c,a)})).sort((x,y)=>y.s-x.s).slice(0,3);
+  lastResult = crews().filter(c=>!isOver(c) && (c.type==="free"||courseById(c.courseId))).map(c=>({id:c.id,s:score(c,a)})).sort((x,y)=>y.s-x.s).slice(0,3);
   const type = a.cat==="자유" ? "자유로운 탐험 러너" : a.cat==="GPS아트" ? "아티스트 러너" : a.pace<=330 ? "스피드 러너" : a.cat==="업힐" ? "업힐 러너" : a.vibe.includes("조용히") ? "마이페이스 러너" : a.vibe.includes("친목")||a.vibe.includes("뒤풀이") ? "소셜 러너" : a.pace>=480 ? "새싹 러너" : "밸런스 러너";
   $("#quiz").classList.add("hidden");
   $("#qResult").classList.remove("hidden");
@@ -855,7 +895,7 @@ function showResult(){
     <div class="grid" id="resultGrid"></div>
     <div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn btn-primary" id="qRetry">다시 테스트하기</button>
-      <a href="#crews" class="btn btn-ghost">전체 크루 보기</a>
+      <a href="#crews" class="btn btn-ghost">전체 번개런 보기</a>
     </div>`;
   refreshResult();
   $("#qRetry").onclick=()=>{quiz.i=0;quiz.ans={vibe:[]};lastResult=null;$("#qResult").classList.add("hidden");$("#quiz").classList.remove("hidden");renderQ()};
@@ -866,12 +906,12 @@ function refreshResult(){
   $("#resultGrid").innerHTML = lastResult.map(({id,s})=>{const c=crews().find(x=>x.id===id);return c?card(c,s):""}).join("");
 }
 
-// ===== 크루 만들기 =====
+// ===== 번개런 만들기 =====
 const form = $("#createForm");
 let cType = "fixed", cCourse = "", autoSpot = "";
 const HINTS = {
-  fixed:"📍 서울 러닝 코스(GPS 아트·내가 등록한 코스 포함)에서 같은 시간에 모여 함께 달리는 크루예요.",
-  free:"🗺 코스를 정하지 않아요. 멤버가 서울 안에서 각자 원하는 코스를 달리고 기록을 인증해요. 활동 지역을 특정 구로 정하면 그 구에서 동네 인증한 러너만 참여할 수 있어요.",
+  fixed:"📍 날짜·시간·코스를 정해 딱 한 번 모여 달리는 번개런이에요. 출발 시간이 지나 러닝이 끝나면 목록에서 자동으로 사라져요.",
+  free:"🗺 코스를 정하지 않아요. 마감 시간까지 참가자가 서울 안에서 각자 달리고 인증해 목표 거리를 함께 채우면 끝나는 일회성 챌린지예요. 활동 지역을 특정 구로 정하면 그 구에서 동네 인증한 러너만 참여할 수 있어요.",
 };
 function setType(t){
   cType=t;
@@ -880,12 +920,11 @@ function setType(t){
   $("#fixedFields").classList.toggle("hidden", t!=="fixed");
   $("#freeFields").classList.toggle("hidden", t!=="free");
   $("#distLabel").textContent = t==="free" ? "회당 권장 거리 (km)" : "거리 (km)";
-  $("#whenLabel").textContent = t==="free" ? "인증 마감" : "일정";
-  form.when.placeholder = t==="free" ? "예) 매주 일 21:00 인증 마감" : "예) 매주 수 20:00";
-  const timeSel=$("#cTime"), hasFree=[...timeSel.options].some(o=>o.value==="자유");
-  if(t==="free" && !hasFree) timeSel.insertAdjacentHTML("afterbegin",'<option value="자유">자유 (언제든)</option>');
-  if(t==="fixed" && hasFree) timeSel.querySelector('option[value="자유"]').remove();
-  timeSel.selectedIndex=0;
+  $("#dateLabel").textContent = t==="free" ? "인증 마감 날짜" : "날짜";
+  $("#atLabel").textContent = t==="free" ? "마감 시간" : "출발 시간";
+  form.date.min = todayStr(); form.date.max = todayStr(14);
+  if(!form.date.value) form.date.value = todayStr(t==="free"?3:1);
+  form.at.value = t==="free" ? "22:00" : "20:00";
   $("#formErr").textContent="";
 }
 function renderPicker(){ $("#cCourse").innerHTML = coursePickerHTML(cCourse) + `<button type="button" class="mini custom" data-newcourse>＋ 코스 그리기</button>` }
@@ -902,16 +941,20 @@ form.distance.addEventListener("input",()=>form.distance.dataset.touched="1");
 form.addEventListener("input", e=>e.target.classList?.remove("err"));
 form.addEventListener("submit", e=>{
   e.preventDefault();
-  if(!verified()){ $("#formErr").textContent="크루 개설은 본인인증 + 동네 인증 후에 할 수 있어요."; openSignup(); return }
+  if(!verified()){ $("#formErr").textContent="번개런 열기는 본인인증 + 동네 인증 후에 할 수 있어요."; openSignup(); return }
   const f = new FormData(form), err = $("#formErr");
   const fail = (msg, el) => { err.textContent = msg; if(el){el.classList.add("err"); el.focus()} };
   const name = f.get("name").trim();
-  if(!name) return fail("크루 이름을 입력해주세요.", form.name);
+  if(!name) return fail("번개런 제목을 입력해주세요.", form.name);
   if(cType==="fixed"){
     if(!cCourse) return fail("서울 러닝 코스를 하나 선택해주세요.");
     if(!f.get("spot").trim()) return fail("모이는 장소를 입력해주세요.", form.spot);
   }
-  if(!f.get("when").trim()) return fail(cType==="free"?"인증 마감 일정을 입력해주세요.":"일정을 입력해주세요.", form.when);
+  const dt = f.get("date"), at = f.get("at");
+  if(!dt || !at) return fail(cType==="free"?"인증 마감 날짜와 시간을 골라주세요.":"날짜와 출발 시간을 골라주세요.", form.date);
+  const start = new Date(`${dt}T${at}:00`);
+  if(isNaN(start) || start.getTime() < Date.now()+30*6e4) return fail("지금부터 30분 이후로 골라주세요.", form.at);
+  if(dt > todayStr(14)) return fail("번개런은 14일 안의 날짜로만 열 수 있어요.", form.date);
   for(const [k,el] of [["name",form.name],["spot",form.spot],["desc",form.desc]]){
     const bad = findNonSeoul(f.get(k));
     if(bad) return fail(`런메이트 서울은 서울 지역에서만 운영돼요. ('${bad}'은(는) 서울이 아니에요)`, el);
@@ -919,8 +962,8 @@ form.addEventListener("submit", e=>{
   const vibes = [...document.querySelectorAll("#cVibes .vibe.on")].map(b=>b.dataset.v);
   const base = {
     id: Date.now(), type:cType, name, pace: Math.round(parseFloat(f.get("pace")||6)*60),
-    distance: +f.get("distance")||5, time:f.get("time"), when:f.get("when").trim(),
-    vibes: vibes.length?vibes:["친목"], members:1, capacity:+f.get("capacity")||8, age:`만 ${user.age}세 크루장`, host:user.nick,
+    distance: +f.get("distance")||5, start: start.toISOString(),
+    vibes: vibes.length?vibes:["친목"], members:1, capacity:+f.get("capacity")||8, age:`만 ${user.age}세 호스트`, host:user.nick,
     desc: f.get("desc").trim() || (cType==="free"?"각자 원하는 코스에서 달리고 인증해요!":"함께 달릴 러닝 메이트를 찾아요!"),
   };
   const crew = cType==="fixed"
@@ -929,7 +972,7 @@ form.addEventListener("submit", e=>{
   custom.unshift(crew); store.set("rm3_custom",custom);
   form.reset(); cCourse=""; autoSpot=""; delete form.distance.dataset.touched; renderPicker(); setType(cType);
   document.querySelectorAll("#cVibes .vibe.on").forEach(b=>b.classList.remove("on"));
-  render(); toast("크루가 개설됐어요! 목록에서 확인해보세요 🎉");
+  render(); toast("번개런을 열었어요! 목록에서 확인해보세요 🎉");
   $("#crews").scrollIntoView({behavior:"smooth"});
 });
 
@@ -1055,18 +1098,18 @@ $("#hubList").addEventListener("click", e=>{
 document.addEventListener("click", e=>{
   const b = e.target.closest("[data-rent]"); if(!b) return;
   e.preventDefault(); e.stopPropagation();
-  const opts = {time:b.dataset.time||"", note:b.dataset.note||""};
+  const opts = {time:b.dataset.time||"", date:b.dataset.date||"", note:b.dataset.note||""};
   requireAuth(()=>openRental(b.dataset.rent, opts));
 }, true);
 
-// 크루·코스 상세에 들어가는 "근처 런허브" 박스
-function hubNearHTML(coords, {time="", note=""}={}){
+// 번개런·코스 상세에 들어가는 "근처 런허브" 박스
+function hubNearHTML(coords, {time="", date="", note=""}={}){
   const {hub, dist} = nearestHub(coords);
   if(!hub || dist > 3000) return "";
   const d = dist < 100 ? "100m 이내" : `약 ${Math.round(dist/10)*10}m`;
   return `<div class="hub-near">
     <div><b><span class="cu-badge">CU</span> ${esc(hub.name.replace(/^CU /,""))} · 런허브</b><small>코스에서 ${d} · 도보 ${Math.max(1,Math.round(dist/70))}분 · ${hub.hours}</small><small>데카트론 러닝화·러닝복 대여 · 짐 보관 · 어디서든 반납</small></div>
-    <button class="btn btn-sm btn-primary" data-rent="${hub.id}" data-time="${time}" data-note="${esc(note)}">대여 예약</button>
+    <button class="btn btn-sm btn-primary" data-rent="${hub.id}" data-time="${time}" data-date="${date}" data-note="${esc(note)}">대여 예약</button>
   </div>`;
 }
 
@@ -1074,7 +1117,7 @@ function hubNearHTML(coords, {time="", note=""}={}){
 const pad = n => String(n).padStart(2,"0");
 const todayStr = (add=0) => { const d=new Date(Date.now()+add*864e5); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}` };
 const SLOTS = range(33,i=>`${pad(6+Math.floor(i/2))}:${i%2?"30":"00"}`);   // 06:00 ~ 22:00
-function openRental(hubId, {time="", note=""}={}){
+function openRental(hubId, {time="", date="", note=""}={}){
   let hub = hubById(hubId) || HUBS[0];
   const sel = {};                               // itemId -> size ("" for no size)
   const lastSize = store.get("rm3_sizes", {});
@@ -1087,7 +1130,7 @@ function openRental(hubId, {time="", note=""}={}){
       <label>픽업 런허브<select id="rHub">${HUBS.map(h=>`<option value="${h.id}" ${h.id===hub.id?"selected":""}>${esc(h.name)} (${esc(h.area)})</option>`).join("")}</select></label>
       <p class="muted small" id="rHubInfo"></p>
       <div class="two">
-        <label>픽업 날짜<input type="date" id="rDate" min="${todayStr()}" max="${todayStr(14)}" value="${todayStr()}"/></label>
+        <label>픽업 날짜<input type="date" id="rDate" min="${todayStr()}" max="${todayStr(14)}" value="${date && date>=todayStr() && date<=todayStr(14) ? date : todayStr()}"/></label>
         <label>픽업 시간<select id="rTime">${SLOTS.map(t=>`<option ${t===defTime?"selected":""}>${t}</option>`).join("")}</select></label>
       </div>
       <p class="flabel">품목 선택</p>

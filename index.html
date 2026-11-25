@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>런메이트 서울 · RUNMATE SEOUL</title>
-<meta name="description" content="서울 2030을 위한 소셜 러닝 매칭 플랫폼. 서울 러닝 코스와 페이스·거리·성향으로 나에게 맞는 러닝 크루를 찾아보세요." />
+<meta name="description" content="서울 2030을 위한 소셜 러닝 매칭 플랫폼. 서울 러닝 코스와 페이스·거리·성향으로 나에게 맞는 러닝 번개런을 찾아보세요." />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 <link rel="stylesheet" href="style.css" />
@@ -30,8 +30,8 @@
       <a href="#courses">러닝 코스</a>
       <a href="#runhub">런허브 대여</a>
       <a href="#match">매칭 테스트</a>
-      <a href="#crews">크루 찾기</a>
-      <a href="#create">크루 만들기</a>
+      <a href="#crews">번개런 찾기</a>
+      <a href="#create">번개런 열기</a>
     </nav>
     <button class="btn btn-sm" id="myBtn">가입 · 인증</button>
   </div>
@@ -44,13 +44,13 @@
       <div class="hero-text">
         <p class="seoul-only">📍 SEOUL ONLY · 서울 25개 구에서만 운영해요</p>
         <h1>혼자 뛰긴 심심하고,<br/>아무나랑 뛰긴 <em>애매할 때.</em></h1>
-        <p class="lead">한강부터 남산, 동네 하천길까지.<br/>코스, 페이스, 거리, 러닝 성향을 맞춰<br class="br-m"/> 서울에서 같이 뛸 크루를 연결해드려요.<br/><b class="lead-b">러닝화·러닝복이 없어도 코스 옆 CU 런허브에서 데카트론 장비를 빌리면 끝.</b></p>
+        <p class="lead">한강부터 남산, 동네 하천길까지.<br/>코스, 페이스, 거리, 러닝 성향을 맞춰<br class="br-m"/> 서울에서 같이 뛸 번개런을 연결해드려요.<br/><b class="lead-b">러닝화·러닝복이 없어도 코스 옆 CU 런허브에서 데카트론 장비를 빌리면 끝.</b></p>
         <div class="hero-cta">
           <a href="#courses" class="btn btn-primary">코스 고르기</a>
           <a href="#match" class="btn btn-ghost">30초 매칭 테스트 →</a>
         </div>
         <ul class="stats">
-          <li><b id="statCrews">0</b><span>모집 중인 크루</span></li>
+          <li><b id="statCrews">0</b><span>모집 중인 번개런</span></li>
           <li><b id="statCourses">0</b><span>서울 러닝 코스</span></li>
           <li><b id="statHubs">0</b><span>런허브 대여점</span></li>
         </ul>
@@ -64,17 +64,17 @@
   <section id="how" class="section">
     <div class="wrap">
       <p class="eyebrow">HOW IT WORKS</p>
-      <h2>두 가지 방식으로 같이 달려요</h2>
+      <h2>가볍게 매칭하고, 한 번 달리고, 끝</h2>
       <div class="steps two-col">
         <article>
-          <span class="num">📍 지정 코스 크루</span>
-          <h3>같은 시간, 같은 코스에서 함께</h3>
-          <p>반포한강공원, 남산처럼 정해진 서울 러닝 코스에서 크루원들과 만나 같이 달려요. 코스 카드에서 마음에 드는 곳을 골라보세요.</p>
+          <span class="num">📍 지정 코스 번개런</span>
+          <h3>딱 한 번, 같은 코스에서 함께</h3>
+          <p>날짜·시간·코스가 정해진 번개런에 참가해 한 번 모여 달리고 끝! 정기 모임 부담 없이 오늘 처음 만난 러너와 가볍게 달려요. 시작 시간이 지나면 목록에서 사라져요.</p>
         </article>
         <article class="free">
-          <span class="num">🗺 자유 코스 크루</span>
-          <h3>각자 원하는 코스에서, 따로 또 같이</h3>
-          <p>코스를 정하지 않아요. 서울 안에서 각자 원하는 곳을 달리고 기록을 인증하면서 주간 목표를 같이 채워요.</p>
+          <span class="num">🗺 자유 코스 챌린지</span>
+          <h3>마감까지 각자, 목표는 같이</h3>
+          <p>코스를 정하지 않아요. 마감 전까지 서울 안에서 각자 원하는 곳을 달리고 인증해서 목표 거리를 함께 채우면 챌린지 끝!</p>
         </article>
       </div>
 
@@ -86,7 +86,7 @@
         <div class="safe-items">
           <div><span class="safe-ico">🪪</span><b>휴대폰 본인인증</b><p>실명과 생년월일을 확인해요. 2030(만 19~39세) 러너만 가입할 수 있어요.</p></div>
           <div><span class="safe-ico">📍</span><b>서울 동네 인증</b><p>현재 GPS 위치로 서울 몇 구에 사는지 인증해요. 30일마다 다시 인증해요.</p></div>
-          <div><span class="safe-ico">✅</span><b>인증 배지</b><p>인증한 러너만 참가 신청과 크루 개설을 할 수 있고, 프로필에 배지가 붙어요.</p></div>
+          <div><span class="safe-ico">✅</span><b>인증 배지</b><p>인증한 러너만 참가 신청과 번개런 열기를 할 수 있고, 프로필에 배지가 붙어요.</p></div>
         </div>
       </div>
     </div>
@@ -97,14 +97,14 @@
     <div class="wrap">
       <p class="eyebrow lime-t">SEOUL RUNNING COURSES</p>
       <h2>서울 러닝 코스에서 골라보세요</h2>
-      <p class="sub">달리고 싶은 코스를 눌러 선택하세요. 여러 개를 고를 수 있고, 고른 코스에서 모이는 크루를 보여드려요.</p>
+      <p class="sub">달리고 싶은 코스를 눌러 선택하세요. 여러 개를 고를 수 있고, 고른 코스에서 모이는 번개런을 보여드려요.</p>
       <div class="cats-row"><div class="cats" id="courseCats"></div><button class="btn btn-sm btn-primary" id="drawBtn">＋ 나만의 코스 등록</button></div>
       <div class="course-grid" id="courseGrid"></div>
       <div class="select-bar" id="selectBar">
         <span id="selectText">코스를 선택해보세요</span>
         <div class="sb-actions">
           <button class="btn btn-sm btn-ghost-d" id="clearCourses">선택 해제</button>
-          <a href="#crews" class="btn btn-sm btn-primary" id="goCrews">크루 보기 →</a>
+          <a href="#crews" class="btn btn-sm btn-primary" id="goCrews">번개런 보기 →</a>
         </div>
       </div>
     </div>
@@ -145,8 +145,8 @@
   <section id="match" class="section">
     <div class="wrap">
       <p class="eyebrow">MATCHING TEST</p>
-      <h2>나에게 맞는 크루 찾기</h2>
-      <p class="sub">5가지 질문에 답하면 매칭률이 높은 크루 TOP 3를 보여드려요.</p>
+      <h2>나에게 맞는 번개런 찾기</h2>
+      <p class="sub">5가지 질문에 답하면 매칭률이 높은 번개런 TOP 3를 보여드려요.</p>
       <div class="quiz" id="quiz">
         <div class="progress"><span id="qBar"></span></div>
         <div id="qBody"></div>
@@ -159,7 +159,8 @@
   <section id="crews" class="section soft">
     <div class="wrap">
       <p class="eyebrow">FIND YOUR CREW</p>
-      <h2>모집 중인 러닝 크루</h2>
+      <h2>지금 모집 중인 번개런</h2>
+      <p class="sub">한 번 모여 달리고 끝! 정기 모임이 아니라서 부담 없고, 시작 시간이 지나면 목록에서 자동으로 사라져요.</p>
 
       <div class="type-tabs" id="typeTabs">
         <button class="on" data-t="">전체</button>
@@ -196,7 +197,7 @@
           </select>
         </label>
         <label class="search">검색
-          <input id="fQuery" type="search" placeholder="크루명, 코스, 장소 검색" />
+          <input id="fQuery" type="search" placeholder="제목, 코스, 장소 검색" />
         </label>
       </div>
       <div class="vibes" id="fVibes"></div>
@@ -205,7 +206,8 @@
       <div class="list-head">
         <span id="resultCount"></span>
         <select id="fSort">
-          <option value="soon">마감 임박순</option>
+          <option value="soon">시작 임박순</option>
+          <option value="seats">남은 자리 적은순</option>
           <option value="pace">페이스 빠른순</option>
           <option value="dist">거리 짧은순</option>
         </select>
@@ -219,10 +221,11 @@
     <div class="wrap create">
       <div class="create-intro">
         <p class="eyebrow">HOST A RUN</p>
-        <h2>원하는 크루가 없다면,<br/>직접 만들어보세요</h2>
-        <p class="sub">서울 러닝 코스를 골라 같이 뛸 사람을 모으거나, 코스 없이 각자 뛰고 인증하는 자유 코스 크루를 만들 수 있어요.</p>
+        <h2>원하는 번개런이 없다면,<br/>직접 열어보세요</h2>
+        <p class="sub">서울 러닝 코스를 골라 같이 뛸 사람을 모으거나, 코스 없이 각자 뛰고 인증하는 자유 코스 챌린지를 만들 수 있어요.</p>
         <ul class="rules">
           <li>📍 서울 25개 자치구 안에서만 개설할 수 있어요</li>
+          <li>⏳ 14일 안의 날짜로 한 번만 열리고, 끝나면 자동으로 사라져요</li>
           <li>🌙 야간 러닝은 밝은 옷과 라이트를 챙겨주세요</li>
           <li>🤝 첫 만남은 공개된 장소에서 해주세요</li>
         </ul>
@@ -234,7 +237,7 @@
         </div>
         <p class="hint" id="cTypeHint"></p>
 
-        <label>크루 이름<input name="name" maxlength="24" placeholder="예) 망원 선셋런" /></label>
+        <label>번개런 제목<input name="name" maxlength="24" placeholder="예) 망원 선셋런" /></label>
 
         <div id="fixedFields">
           <p class="flabel">코스 선택</p>
@@ -245,7 +248,7 @@
         <div id="freeFields" class="hidden">
           <div class="two">
             <label>활동 지역<select name="freeArea" id="cFreeArea"></select></label>
-            <label>주간 목표 (km)<input name="goal" type="number" min="5" max="150" value="20" /></label>
+            <label>다 같이 채울 목표 (km)<input name="goal" type="number" min="5" max="150" value="20" /></label>
           </div>
         </div>
 
@@ -254,14 +257,14 @@
           <label><span id="distLabel">거리 (km)</span><input name="distance" type="number" min="2" max="30" value="5" /></label>
         </div>
         <div class="two">
-          <label>시간대<select name="time" id="cTime"><option>저녁</option><option>새벽</option><option>주말</option></select></label>
-          <label>모집 인원<input name="capacity" type="number" min="2" max="50" value="8" /></label>
+          <label><span id="dateLabel">날짜</span><input name="date" type="date" /></label>
+          <label><span id="atLabel">출발 시간</span><input name="at" type="time" step="600" value="20:00" /></label>
         </div>
-        <label><span id="whenLabel">일정</span><input name="when" placeholder="예) 매주 수 20:00" /></label>
-        <fieldset><legend>크루 분위기 (여러 개 선택 가능)</legend><div class="vibes" id="cVibes"></div></fieldset>
+        <label>모집 인원<input name="capacity" type="number" min="2" max="50" value="8" /></label>
+        <fieldset><legend>분위기 (여러 개 선택 가능)</legend><div class="vibes" id="cVibes"></div></fieldset>
         <label>소개<textarea name="desc" rows="3" maxlength="120" placeholder="어떤 러닝을 하고 싶은지 소개해주세요"></textarea></label>
         <p class="form-err" id="formErr"></p>
-        <button class="btn btn-primary full" type="submit">크루 개설하기</button>
+        <button class="btn btn-primary full" type="submit">번개런 열기</button>
       </form>
     </div>
   </section>

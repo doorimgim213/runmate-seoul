@@ -452,3 +452,10 @@ input.err,select.err{border-color:var(--coral);background:#FFF6F3}
 .rc-link{font-size:12px;font-weight:700;color:#3643BA;margin-top:4px}
 .rp-img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#F4F4F2;flex-shrink:0}
 .rp-toggle .emo{width:44px;text-align:center}
+
+/* ===== 일회성 번개런 ===== */
+.chip.when{background:var(--soft);color:var(--ink);font-weight:700}
+.chip.when.soon{background:#FFE9E3;color:#D4401F}
+.info .rel{display:inline-block;margin-left:6px;font-size:12px;color:#D4401F;background:#FFE9E3;border-radius:999px;padding:1px 8px}
+.my-item.past{opacity:.55}
+input[type=date],input[type=time]{min-height:46px}
