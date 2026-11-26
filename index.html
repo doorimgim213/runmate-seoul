@@ -67,7 +67,7 @@
       <h2>가볍게 매칭하고, 한 번 달리고, 끝</h2>
       <div class="steps two-col">
         <article>
-          <span class="num">📍 지정 코스 번개런</span>
+          <span class="num">📍 지정 코스 번개런 · 최대 4명</span>
           <h3>딱 한 번, 같은 코스에서 함께</h3>
           <p>날짜·시간·코스가 정해진 번개런에 참가해 한 번 모여 달리고 끝! 정기 모임 부담 없이 오늘 처음 만난 러너와 가볍게 달려요. 시작 시간이 지나면 목록에서 사라져요.</p>
         </article>
@@ -161,6 +161,11 @@
       <p class="eyebrow">FIND YOUR CREW</p>
       <h2>지금 모집 중인 번개런</h2>
       <p class="sub">한 번 모여 달리고 끝! 정기 모임이 아니라서 부담 없고, 시작 시간이 지나면 목록에서 자동으로 사라져요.</p>
+      <div class="cap-notice">
+        <span class="cap-ico">👥</span>
+        <div><b>모든 번개런은 최대 4명 소그룹이에요</b>
+        <p>반포종합운동장 등에서 대형 러닝크루 문제로 5인 이상 단체 러닝이 제한되면서, 런메이트는 호스트 포함 4명까지만 모여요. 같은 코스에도 페이스·분위기가 다른 번개런이 여러 개 있으니 나에게 맞는 팀을 골라보세요.</p></div>
+      </div>
 
       <div class="type-tabs" id="typeTabs">
         <button class="on" data-t="">전체</button>
@@ -225,6 +230,7 @@
         <p class="sub">서울 러닝 코스를 골라 같이 뛸 사람을 모으거나, 코스 없이 각자 뛰고 인증하는 자유 코스 챌린지를 만들 수 있어요.</p>
         <ul class="rules">
           <li>📍 서울 25개 자치구 안에서만 개설할 수 있어요</li>
+          <li>👥 호스트 포함 최대 4명 소그룹으로만 열 수 있어요 (5인 이상 단체 러닝 제한)</li>
           <li>⏳ 14일 안의 날짜로 한 번만 열리고, 끝나면 자동으로 사라져요</li>
           <li>🌙 야간 러닝은 밝은 옷과 라이트를 챙겨주세요</li>
           <li>🤝 첫 만남은 공개된 장소에서 해주세요</li>
@@ -260,7 +266,7 @@
           <label><span id="dateLabel">날짜</span><input name="date" type="date" /></label>
           <label><span id="atLabel">출발 시간</span><input name="at" type="time" step="600" value="20:00" /></label>
         </div>
-        <label>모집 인원<input name="capacity" type="number" min="2" max="50" value="8" /></label>
+        <label>모집 인원 <small class="muted">(나 포함 최대 4명)</small><select name="capacity"><option value="4" selected>4명 (나 + 3명)</option><option value="3">3명 (나 + 2명)</option><option value="2">2명 (나 + 1명)</option></select></label>
         <fieldset><legend>분위기 (여러 개 선택 가능)</legend><div class="vibes" id="cVibes"></div></fieldset>
         <label>소개<textarea name="desc" rows="3" maxlength="120" placeholder="어떤 러닝을 하고 싶은지 소개해주세요"></textarea></label>
         <p class="form-err" id="formErr"></p>

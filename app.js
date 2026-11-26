@@ -197,39 +197,95 @@ async function detectGu(lat,lng){
   }
 }
 
+// ===== 번개런 인원 제한 =====
+// 반포종합운동장 등에서 대형 러닝크루 민원으로 5인 이상 단체 러닝이 제한됨 → 런메이트는 호스트 포함 최대 4명 소그룹만 운영
+const MAX_RUN = 4;
+
 // ===== 번개런 데이터 =====
 const SEED = [
-  {id:1,type:"fixed",courseId:"banpo",name:"반포 퇴근런 7K",area:"서초구",spot:"반포한강공원 달빛광장",pace:360,distance:7,day:0,at:"20:00",vibes:["친목","뒤풀이","야경"],members:8,capacity:12,age:"25~34",host:"지훈",desc:"퇴근하고 반포대교 무지개분수 보면서 가볍게 7K! 끝나고 편의점 라면 한 그릇은 국룰."},
-  {id:2,type:"fixed",courseId:"yeouido",name:"여의도 서브4 트레이닝",area:"영등포구",spot:"여의나루역 2번 출구",pace:315,distance:12,day:1,at:"06:30",vibes:["기록향상","대회준비"],members:9,capacity:10,age:"27~38",host:"민서",desc:"서브4 목표 러너끼리 한 번 모여 인터벌·템포런 제대로 달려봐요."},
-  {id:3,type:"fixed",courseId:"mangwon",name:"망원 선셋 조깅",area:"마포구",spot:"망원한강공원 망원나들목",pace:450,distance:5,day:3,at:"17:30",vibes:["초보환영","사진","친목"],members:5,capacity:15,age:"21~30",host:"하은",desc:"노을 맛집 망원에서 천천히 5K. 걷다 뛰다 해도 OK, 사진 찍어드려요 📸"},
-  {id:4,type:"fixed",courseId:"seoulforest",name:"서울숲 모닝런",area:"성동구",spot:"서울숲 군마상 앞",pace:390,distance:6,day:2,at:"07:00",vibes:["조용히","기록향상"],members:6,capacity:8,age:"26~35",host:"도윤",desc:"출근 전 상쾌하게. 말 없이 각자 페이스로 뛰고 커피 한 잔만 같이 해요."},
-  {id:5,type:"fixed",courseId:"namsan",name:"남산 업힐 챌린지",area:"중구",spot:"국립극장 앞",pace:330,distance:8,day:4,at:"08:00",vibes:["기록향상","대회준비"],members:7,capacity:10,age:"25~35",host:"서준",desc:"남산 업힐로 하체 털기. 트레일·대회 준비하는 러너 환영."},
-  {id:6,type:"fixed",courseId:"seokchon",name:"석촌호수 런린이 모임",area:"송파구",spot:"석촌호수 롯데월드 입구",pace:480,distance:3,day:0,at:"19:30",vibes:["초보환영","친목"],members:11,capacity:16,age:"20~29",host:"유나",desc:"한 바퀴 2.5km! 러닝이 처음이어도 괜찮아요. 스트레칭부터 같이 알려드려요."},
-  {id:7,type:"fixed",courseId:"ttukseom",name:"뚝섬 나이트 10K",area:"광진구",spot:"뚝섬유원지역 2번 출구",pace:345,distance:10,day:1,at:"21:00",vibes:["야경","기록향상","뒤풀이"],members:10,capacity:12,age:"24~33",host:"태현",desc:"청담대교 야경 보면서 10K. 끝나고 치맥은 자율 참여!"},
-  {id:8,type:"fixed",courseId:"cheonggye",name:"청계천 점심런",area:"종로구",spot:"청계광장 소라탑",pace:420,distance:4,day:2,at:"12:10",vibes:["조용히","초보환영"],members:4,capacity:8,age:"26~36",host:"수아",desc:"광화문 직장인 점심 러닝. 4K 뛰고 샤워까지 1시간 컷."},
-  {id:9,type:"fixed",courseId:"olympic",name:"올림픽공원 LSD",area:"송파구",spot:"올림픽공원 평화의문",pace:400,distance:15,day:5,at:"07:30",vibes:["대회준비","친목"],members:8,capacity:14,age:"27~39",host:"현우",desc:"천천히 오래 달리기(LSD). 하프·풀코스 준비하는 분들 이번 주말 같이 거리 늘려요."},
-  {id:10,type:"fixed",courseId:"yangjae",name:"양재천 벚꽃·단풍런",area:"강남구",spot:"양재천 영동1교",pace:420,distance:6,day:4,at:"09:00",vibes:["사진","친목","초보환영"],members:7,capacity:12,age:"23~32",host:"지아",desc:"계절마다 예쁜 양재천 산책로. 러닝 후 브런치 가실 분!"},
-  {id:11,type:"fixed",courseId:"bukak",name:"북악 스카이웨이 새벽 번개",area:"성북구",spot:"한성대입구역 5번 출구",pace:300,distance:11,day:3,at:"06:00",vibes:["기록향상","대회준비","야경"],members:5,capacity:6,age:"25~35",host:"건우",desc:"팔각정까지 업힐 포함 고강도 코스. 상급자 위주로 진행해요."},
-  {id:12,type:"fixed",courseId:"jamsil",name:"잠실 한강 소셜런",area:"송파구",spot:"잠실한강공원 잠실나루",pace:375,distance:6,day:2,at:"20:00",vibes:["친목","뒤풀이","사진"],members:13,capacity:20,age:"22~31",host:"예린",desc:"불금엔 한강! 6K 뛰고 다같이 뒤풀이. 새 친구 사귀기 좋은 번개런."},
-  {id:13,type:"fixed",courseId:"anyang",name:"안양천 마이페이스",area:"양천구",spot:"오목교 안양천 둔치",pace:440,distance:5,day:1,at:"20:30",vibes:["조용히","초보환영"],members:3,capacity:8,age:"24~34",host:"준호",desc:"부담 없이 각자 페이스대로. 이번 한 번 같이 뛸 서남권 러너 모여요."},
-  {id:14,type:"fixed",courseId:"bulgwang",name:"불광천 런앤커피",area:"은평구",spot:"응암역 불광천 산책로",pace:410,distance:5,day:5,at:"09:30",vibes:["친목","사진"],members:6,capacity:10,age:"21~30",host:"소율",desc:"불광천 따라 5K 뛰고 연신내 카페 투어 ☕"},
-  {id:15,type:"fixed",courseId:"dog",name:"경복궁 댕댕이런 번개",area:"종로구",spot:"광화문역 2번 출구",pace:450,distance:5,day:3,at:"10:00",vibes:["사진","친목","초보환영"],members:9,capacity:15,age:"21~32",host:"가을",desc:"경복궁 담장을 따라 달리면 지도에 강아지 한 마리 완성! 고궁 야경 보며 뛰고 인증샷 남겨요 🐶"},
-  {id:16,type:"fixed",courseId:"potato",name:"여의도 고구마런 번개",area:"영등포구",spot:"여의나루역 2번 출구",pace:400,distance:9,day:1,at:"19:30",vibes:["사진","뒤풀이"],members:6,capacity:12,age:"24~34",host:"한결",desc:"여의도 섬 한 바퀴 9km. 다 뛰고 나면 지도에 고구마가 🍠 끝나고 군고구마 먹으러 가요"},
-  {id:17,type:"fixed",courseId:"heart",name:"연남 하트런",area:"마포구",spot:"홍대입구역 3번 출구",pace:430,distance:6,day:6,at:"17:00",vibes:["사진","친목"],members:10,capacity:16,age:"20~30",host:"민지",desc:"연남동 골목을 하트 모양으로 💗 친구·연인 같이 오세요."},
+  {id:1,type:"fixed",courseId:"banpo",name:"반포 퇴근런 7K",area:"서초구",spot:"반포한강공원 달빛광장",pace:360,distance:7,day:0,at:"20:00",vibes:["친목","뒤풀이","야경"],members:3,capacity:MAX_RUN,age:"25~34",host:"지훈",desc:"퇴근하고 반포대교 무지개분수 보면서 가볍게 7K! 끝나고 편의점 라면 한 그릇은 국룰."},
+  {id:2,type:"fixed",courseId:"yeouido",name:"여의도 서브4 트레이닝",area:"영등포구",spot:"여의나루역 2번 출구",pace:315,distance:12,day:1,at:"06:30",vibes:["기록향상","대회준비"],members:2,capacity:MAX_RUN,age:"27~38",host:"민서",desc:"서브4 목표 러너끼리 한 번 모여 인터벌·템포런 제대로 달려봐요."},
+  {id:3,type:"fixed",courseId:"mangwon",name:"망원 선셋 조깅",area:"마포구",spot:"망원한강공원 망원나들목",pace:450,distance:5,day:3,at:"17:30",vibes:["초보환영","사진","친목"],members:1,capacity:MAX_RUN,age:"21~30",host:"하은",desc:"노을 맛집 망원에서 천천히 5K. 걷다 뛰다 해도 OK, 사진 찍어드려요 📸"},
+  {id:4,type:"fixed",courseId:"seoulforest",name:"서울숲 모닝런",area:"성동구",spot:"서울숲 군마상 앞",pace:390,distance:6,day:2,at:"07:00",vibes:["조용히","기록향상"],members:2,capacity:MAX_RUN,age:"26~35",host:"도윤",desc:"출근 전 상쾌하게. 말 없이 각자 페이스로 뛰고 커피 한 잔만 같이 해요."},
+  {id:5,type:"fixed",courseId:"namsan",name:"남산 업힐 챌린지",area:"중구",spot:"국립극장 앞",pace:330,distance:8,day:4,at:"08:00",vibes:["기록향상","대회준비"],members:3,capacity:MAX_RUN,age:"25~35",host:"서준",desc:"남산 업힐로 하체 털기. 트레일·대회 준비하는 러너 환영."},
+  {id:6,type:"fixed",courseId:"seokchon",name:"석촌호수 런린이 모임",area:"송파구",spot:"석촌호수 롯데월드 입구",pace:480,distance:3,day:0,at:"19:30",vibes:["초보환영","친목"],members:4,capacity:MAX_RUN,age:"20~29",host:"유나",desc:"한 바퀴 2.5km! 러닝이 처음이어도 괜찮아요. 스트레칭부터 같이 알려드려요."},
+  {id:7,type:"fixed",courseId:"ttukseom",name:"뚝섬 나이트 10K",area:"광진구",spot:"뚝섬유원지역 2번 출구",pace:345,distance:10,day:1,at:"21:00",vibes:["야경","기록향상","뒤풀이"],members:2,capacity:MAX_RUN,age:"24~33",host:"태현",desc:"청담대교 야경 보면서 10K. 끝나고 치맥은 자율 참여!"},
+  {id:8,type:"fixed",courseId:"cheonggye",name:"청계천 점심런",area:"종로구",spot:"청계광장 소라탑",pace:420,distance:4,day:2,at:"12:10",vibes:["조용히","초보환영"],members:1,capacity:MAX_RUN,age:"26~36",host:"수아",desc:"광화문 직장인 점심 러닝. 4K 뛰고 샤워까지 1시간 컷."},
+  {id:9,type:"fixed",courseId:"olympic",name:"올림픽공원 LSD",area:"송파구",spot:"올림픽공원 평화의문",pace:400,distance:15,day:5,at:"07:30",vibes:["대회준비","친목"],members:3,capacity:MAX_RUN,age:"27~39",host:"현우",desc:"천천히 오래 달리기(LSD). 하프·풀코스 준비하는 분들 이번 주말 같이 거리 늘려요."},
+  {id:10,type:"fixed",courseId:"yangjae",name:"양재천 벚꽃·단풍런",area:"강남구",spot:"양재천 영동1교",pace:420,distance:6,day:4,at:"09:00",vibes:["사진","친목","초보환영"],members:2,capacity:MAX_RUN,age:"23~32",host:"지아",desc:"계절마다 예쁜 양재천 산책로. 러닝 후 브런치 가실 분!"},
+  {id:11,type:"fixed",courseId:"bukak",name:"북악 스카이웨이 새벽 번개",area:"성북구",spot:"한성대입구역 5번 출구",pace:300,distance:11,day:3,at:"06:00",vibes:["기록향상","대회준비","야경"],members:1,capacity:MAX_RUN,age:"25~35",host:"건우",desc:"팔각정까지 업힐 포함 고강도 코스. 상급자 위주로 진행해요."},
+  {id:12,type:"fixed",courseId:"jamsil",name:"잠실 한강 소셜런",area:"송파구",spot:"잠실한강공원 잠실나루",pace:375,distance:6,day:2,at:"20:00",vibes:["친목","뒤풀이","사진"],members:3,capacity:MAX_RUN,age:"22~31",host:"예린",desc:"불금엔 한강! 6K 뛰고 다같이 뒤풀이. 새 친구 사귀기 좋은 번개런."},
+  {id:13,type:"fixed",courseId:"anyang",name:"안양천 마이페이스",area:"양천구",spot:"오목교 안양천 둔치",pace:440,distance:5,day:1,at:"20:30",vibes:["조용히","초보환영"],members:2,capacity:MAX_RUN,age:"24~34",host:"준호",desc:"부담 없이 각자 페이스대로. 이번 한 번 같이 뛸 서남권 러너 모여요."},
+  {id:14,type:"fixed",courseId:"bulgwang",name:"불광천 런앤커피",area:"은평구",spot:"응암역 불광천 산책로",pace:410,distance:5,day:5,at:"09:30",vibes:["친목","사진"],members:1,capacity:MAX_RUN,age:"21~30",host:"소율",desc:"불광천 따라 5K 뛰고 연신내 카페 투어 ☕"},
+  {id:15,type:"fixed",courseId:"dog",name:"경복궁 댕댕이런 번개",area:"종로구",spot:"광화문역 2번 출구",pace:450,distance:5,day:3,at:"10:00",vibes:["사진","친목","초보환영"],members:3,capacity:MAX_RUN,age:"21~32",host:"가을",desc:"경복궁 담장을 따라 달리면 지도에 강아지 한 마리 완성! 고궁 야경 보며 뛰고 인증샷 남겨요 🐶"},
+  {id:16,type:"fixed",courseId:"potato",name:"여의도 고구마런 번개",area:"영등포구",spot:"여의나루역 2번 출구",pace:400,distance:9,day:1,at:"19:30",vibes:["사진","뒤풀이"],members:2,capacity:MAX_RUN,age:"24~34",host:"한결",desc:"여의도 섬 한 바퀴 9km. 다 뛰고 나면 지도에 고구마가 🍠 끝나고 군고구마 먹으러 가요"},
+  {id:17,type:"fixed",courseId:"heart",name:"연남 하트런",area:"마포구",spot:"홍대입구역 3번 출구",pace:430,distance:6,day:6,at:"17:00",vibes:["사진","친목"],members:4,capacity:MAX_RUN,age:"20~30",host:"민지",desc:"연남동 골목을 하트 모양으로 💗 친구·연인 같이 오세요."},
   // ---- 자유 코스 챌린지 ----
-  {id:101,type:"free",name:"이번 주 30K 각자런 챌린지",area:"서울 전역",goal:30,pace:360,distance:7,day:5,at:"21:00",vibes:["기록향상","친목"],members:18,capacity:30,age:"24~35",host:"다은",
-    desc:"코스는 자유! 마감 전까지 서울 어디서든 각자 뛰고 인증해서 다 같이 30km 채우면 끝.",
-    picks:[{u:"다은",c:"banpo",km:8.2},{u:"재민",c:"bukak",km:11},{u:"서연",c:"dog",km:5},{u:"민혁",custom:"중랑천",area:"노원구",km:7.4}]},
-  {id:102,type:"free",name:"마포 동네런 인증 챌린지",area:"마포구",goal:15,pace:420,distance:5,day:2,at:"23:00",vibes:["친목","사진","초보환영"],members:9,capacity:20,age:"22~31",host:"지원",
+  {id:101,type:"free",name:"이번 주 30K 각자런 챌린지",area:"서울 전역",goal:30,pace:360,distance:7,day:5,at:"21:00",vibes:["기록향상","친목"],members:3,capacity:MAX_RUN,age:"24~35",host:"다은",
+    desc:"코스는 자유! 마감 전까지 서울 어디서든 각자 뛰고 인증해서 4명이서 30km 채우면 끝.",
+    picks:[{u:"다은",c:"banpo",km:8.2},{u:"재민",c:"bukak",km:11},{u:"서연",c:"dog",km:5}]},
+  {id:102,type:"free",name:"마포 동네런 인증 챌린지",area:"마포구",goal:15,pace:420,distance:5,day:2,at:"23:00",vibes:["친목","사진","초보환영"],members:3,capacity:MAX_RUN,age:"22~31",host:"지원",
     desc:"마포구 동네 인증한 러너만! 마감 전까지 각자 동네 코스로 뛰고 인증하면 끝.",
     picks:[{u:"지원",c:"mangwon",km:5.1},{u:"하람",c:"heart",km:6},{u:"태윤",custom:"경의선숲길",area:"마포구",km:4.3}]},
-  {id:103,type:"free",name:"새벽 5시 3일 챌린지",area:"서울 전역",goal:20,pace:380,distance:5,day:3,at:"07:00",vibes:["조용히","기록향상"],members:14,capacity:25,age:"25~36",host:"승현",
+  {id:103,type:"free",name:"새벽 5시 3일 챌린지",area:"서울 전역",goal:20,pace:380,distance:5,day:3,at:"07:00",vibes:["조용히","기록향상"],members:3,capacity:MAX_RUN,age:"25~36",host:"승현",
     desc:"3일 동안 각자 집 근처에서 새벽 러닝 후 인증샷. 3일 채우면 챌린지 성공!",
     picks:[{u:"승현",c:"cheonggye",km:5.8},{u:"나래",c:"yangjae",km:7},{u:"동하",c:"anyang",km:6.2}]},
-  {id:104,type:"free",name:"런린이 이번 주 3회 챌린지",area:"서울 전역",goal:10,pace:480,distance:3,day:6,at:"22:00",vibes:["초보환영","친목"],members:21,capacity:40,age:"20~29",host:"보람",
+  {id:104,type:"free",name:"런린이 이번 주 3회 챌린지",area:"서울 전역",goal:10,pace:480,distance:3,day:6,at:"22:00",vibes:["초보환영","친목"],members:3,capacity:MAX_RUN,age:"20~29",host:"보람",
     desc:"이번 주 안에 3km × 3번만 뛰면 성공! 어디서 뛰든 상관없어요. 초보끼리 서로 응원해요.",
     picks:[{u:"보람",c:"seokchon",km:2.5},{u:"채원",c:"seoulforest",km:3.2},{u:"우진",custom:"보라매공원",area:"동작구",km:3}]},
 ];
+// ----- 같은 코스, 다른 선택지: 코스마다 입문·중급·상급 + 같은 페이스의 다른 분위기 소그룹 -----
+const LV_TPL = {
+  "입문": {pace:[480,465,450], at:["19:30","09:00","18:00"], age:["20~29","21~30","23~32"],
+          names:["{n} 런린이 걷뛰런","{n} 첫 러닝 4인팟","{n} 천천히 {d}K"],
+          vibes:[["초보환영","친목"],["초보환영","조용히"],["초보환영","사진"]],
+          desc:"걷다 뛰다 해도 괜찮아요. 처음 뛰는 사람끼리 4명이서 천천히, 끝까지 같이 달려요."},
+  "중급": {pace:[400,385,415], at:["20:00","07:00","18:30"], age:["24~33","25~34","22~31"],
+          names:["{n} 대화런 {d}K","{n} 소셜런 {d}K","{n} 6분대 4인팟"],
+          vibes:[["친목","뒤풀이"],["사진","친목"],["조용히","기록향상"]],
+          desc:"대화하면서 뛸 수 있는 6분대 페이스. 4명 소그룹이라 서로 페이스 맞추기 좋아요."},
+  "상급": {pace:[315,325,305], at:["06:30","21:00","06:00"], age:["26~35","25~34","27~38"],
+          names:["{n} 템포런 {d}K","{n} 서브50 페이스팟","{n} 인터벌 세션"],
+          vibes:[["기록향상","대회준비"],["기록향상","야경"],["대회준비","조용히"]],
+          desc:"5분대 초반 이하로 밀고 가는 기록 세션. 대회 준비하는 러너 4명이서 서로 끌어줘요."},
+};
+const MOOD_TPL = { // 같은 페이스, 반대 분위기
+  social:{name:"{n} 뒤풀이런", vibes:["친목","뒤풀이"], desc:"같은 페이스, 다른 분위기! 달리고 나서 근처에서 가볍게 한잔·한 그릇 하는 소셜 번개예요."},
+  quiet: {name:"{n} 노토크 집중런", vibes:["조용히","기록향상"], desc:"같은 페이스, 다른 분위기! 이어폰 끼고 각자 집중해서 달리고, 끝나면 인사만 하고 쿨하게 헤어져요."},
+};
+const HOSTS = ["서윤","도현","하린","지호","예준","수빈","시우","채아","건호","유진","태오","나윤","준서","아린","민재","소이","현서","로아","주원","다인"];
+const SHORT = {banpo:"반포",yeouido:"여의도",ttukseom:"뚝섬",mangwon:"망원",jamsil:"잠실",seoulforest:"서울숲",olympic:"올팍",seokchon:"석촌호수",
+  cheonggye:"청계천",yangjae:"양재천",anyang:"안양천",bulgwang:"불광천",namsan:"남산",bukak:"북악",dog:"경복궁 댕댕이런",potato:"여의도 고구마런",heart:"연남 하트런"};
+function runDistance(co, lv){
+  if(lv==="입문") return Math.max(2, Math.min(5, Math.round(co.dist*0.5)));
+  if(lv==="중급") return Math.max(3, Math.min(10, Math.round(co.dist)));
+  return Math.max(7, Math.round(co.dist));
+}
+function genVariants(){
+  const out = []; let id = 1000;
+  const levelOf = s => s <= 330 ? "상급" : s <= 420 ? "중급" : "입문";
+  SEED.filter(r=>r.type==="fixed").forEach((base, ci) => {
+    const co = courseById(base.courseId), n = SHORT[co.id] || co.name, baseLv = levelOf(base.pace);
+    const add = (lv, k, extra={}) => {
+      const t = LV_TPL[lv], d = runDistance(co, lv);
+      out.push({id:id++, type:"fixed", courseId:co.id, area:co.area, spot:co.meet || base.spot,
+        name:t.names[k].replace("{n}",n).replace("{d}",d), pace:t.pace[k], distance:d,
+        day:(ci*2 + k*3 + (lv==="상급"?1:0)) % 7, at:t.at[k], vibes:t.vibes[k],
+        members: 1 + ((ci*7 + k*5 + lv.length) % 3), capacity:MAX_RUN, age:t.age[k],
+        host: HOSTS[(ci*3 + k + lv.length) % HOSTS.length], desc:t.desc, ...extra});
+    };
+    // 1) 기존 번개런과 다른 레벨 2개
+    ["입문","중급","상급"].filter(lv=>lv!==baseLv).forEach((lv, j) => add(lv, (ci + j) % 3));
+    // 2) 기존과 같은 페이스, 반대 분위기 1개
+    const loud = base.vibes.some(v=>["친목","뒤풀이","사진"].includes(v));
+    const m = MOOD_TPL[loud ? "quiet" : "social"];
+    add(baseLv, ci % 3, {name:m.name.replace("{n}",n), pace:base.pace + (loud?-10:10), vibes:m.vibes, desc:m.desc,
+      distance: base.distance, day:(base.day + 2) % 7, at: base.at <= "12:00" ? "19:30" : "07:00"});
+  });
+  return out;
+}
+SEED.push(...genVariants());
+
 
 // ===== 일회성 번개런 일정 =====
 // 기본 데이터는 '오늘 기준 day일 뒤 at 시각'에 한 번 열리는 번개런 (데모가 항상 다가오는 일정으로 보이도록)
@@ -269,7 +325,7 @@ function timeCat(c){
 }
 
 // ===== 상태 =====
-let custom = store.get("rm3_custom",[]);
+let custom = store.get("rm3_custom",[]).map(c=>({...c, capacity:Math.min(MAX_RUN, c.capacity||MAX_RUN), members:Math.min(c.members||1, MAX_RUN)}));
 let joined = store.get("rm3_joined",[]);
 let myPicks = store.get("rm3_picks",{});
 let user = store.get("rm3_user",null);
@@ -369,7 +425,7 @@ function card(c, match){
       </div>
       <div class="tags">${c.vibes.map(v=>`<span class="chip">#${esc(v)}</span>`).join("")}</div>
       <div class="cap">
-        <div style="display:flex;justify-content:space-between"><span>${isJoined(c)?"✅ 참가 신청 완료":`${left(c)}자리 남음`}</span><span>${cur(c)}/${c.capacity}명</span></div>
+        <div style="display:flex;justify-content:space-between"><span>${isJoined(c)?"✅ 참가 신청 완료":left(c)<=0?"🔒 모집 마감":`${left(c)}자리 남음`}</span><span>👥 ${cur(c)}/${c.capacity}명</span></div>
         <div class="cap-bar"><span class="${pct>=80?"hot":""}" style="width:${pct}%"></span></div>
       </div>
     </div>
@@ -476,7 +532,7 @@ function openCourse(id){
       <span class="muted small" id="snapMsg">${c.mine ? "직접 등록한 코스예요." : c.art ? "실제로 달릴 수 있는 골목·도로를 따라 그린 GPS 아트 경로예요." : "OpenStreetMap 산책로·도로 데이터로 만든 실제 경로예요."}</span>
     </div>
     ${c.mine?"":hubNearHTML(c.coords)}
-    ${list.length?`<h4>이 코스에서 모이는 번개런</h4><div class="feed">${list.map(x=>`<div class="feed-item link" data-open="${x.id}"><div><b>${esc(x.name)}</b><br/><small>${relLabel(x)} · ${fmtPace(x.pace)}/km · ${cur(x)}/${x.capacity}명</small></div><span>›</span></div>`).join("")}</div>`:""}
+    ${list.length?`<h4>이 코스의 번개런 ${list.length}개 <small class="muted">페이스·분위기별로 골라보세요 · 모두 최대 ${MAX_RUN}명</small></h4>${variantListHTML(list)}`:""}
     <button class="btn ${on?"btn-line":"btn-primary"} full" style="margin-top:18px" id="selCourse">${on?"선택 해제":"이 코스 선택하기"}</button>
   `, true);
   const mm = mountRouteMap($("#courseMap"), c.coords);
@@ -512,6 +568,16 @@ function crewPickup(c){
   let t = d.getHours()*60 + d.getMinutes(); t = Math.max(360, Math.min(1320, Math.floor(t/30)*30));
   return {date: ymd(d), time: `${p2(Math.floor(t/60))}:${t%60?"30":"00"}`};
 }
+function variantListHTML(list, currentId){
+  const order = {"입문":0,"중급":1,"상급":2};
+  return `<div class="variants">${[...list].sort((a,b)=>order[level(a.pace)]-order[level(b.pace)] || startOf(a)-startOf(b)).map(x=>{
+    const lv = level(x.pace), cls = lv==="상급"?"coral":lv==="중급"?"blue":"lime", full = left(x)<=0 && !isJoined(x);
+    return `<div class="variant ${full?"full":""}" data-open="${x.id}">
+      <div class="v-top"><span class="chip ${cls}">${lv} · ${fmtPace(x.pace)}/km</span><span class="v-seat">${isJoined(x)?"✅ 참가":full?"마감":`${left(x)}자리 남음`}</span></div>
+      <b>${esc(x.name)}</b>
+      <small>${relLabel(x)} · ${x.distance}km · ${x.vibes.map(v=>"#"+v).join(" ")}</small>
+    </div>`}).join("")}</div>`;
+}
 function openCrew(id){
   const c = crews().find(x=>x.id===id); if(!c) return;
   const joinedNow = isJoined(c);
@@ -543,6 +609,8 @@ function openCrew(id){
     <div class="tags" style="margin-bottom:16px">${c.vibes.map(v=>`<span class="chip">#${esc(v)}</span>`).join("")}</div>
     ${free || isOver(c) ? "" : hubNearHTML(co.coords, {...crewPickup(c), note:`'${c.name}' 시작 30분 전 픽업으로 맞춰뒀어요 (${fmtWhen(c)} 출발)`})}
     ${free ? `<h4>이번 주 멤버들이 달린 코스</h4><div class="feed">${feed}</div>` : ""}
+    ${(()=>{ if(free) return ""; const sib = crews().filter(x=>x.courseId===c.courseId && x.id!==c.id && !isOver(x));
+      return sib.length ? `<h4>같은 코스, 다른 선택지 ${sib.length}개 <small class="muted">페이스·분위기가 안 맞으면 바꿔보세요</small></h4>${variantListHTML(sib)}` : "" })()}
     <div class="host" style="margin-top:18px"><div class="avatar">${esc(c.host[0])}</div><div><b>${esc(c.host)}</b> <small class="muted">호스트</small><div class="vbadges"><span>✅ 본인인증</span><span>📍 ${esc(c.area==="서울 전역"?"서울":c.area)} 동네인증</span></div></div></div>
     ${isOver(c) ? `<p class="hint">🏁 이미 끝난 번개런이에요. 새로 열린 번개런을 찾아보세요!</p>` : joinedNow
       ? `${free&&myPicks[c.id]?`<p class="hint" style="margin:0 0 12px">내 코스: <b>${esc(pickName(myPicks[c.id]))}</b></p>`:""}<button class="btn btn-line full" id="cancelBtn">참가 취소하기</button>`
@@ -564,6 +632,7 @@ function openCrew(id){
   `, !free);
 
   if(!free) mountRouteMap($("#crewMap"), co.coords);
+  $("#modalBody").onclick = e=>{ const o=e.target.closest(".variant[data-open]"); if(o) openCrew(+o.dataset.open) };
   let picked = "";
   if($("#mPicker")){
     $("#mPicker").addEventListener("click", e=>{
@@ -884,7 +953,9 @@ function score(c,a){
 }
 function showResult(){
   const a = quiz.ans;
-  lastResult = crews().filter(c=>!isOver(c) && (c.type==="free"||courseById(c.courseId))).map(c=>({id:c.id,s:score(c,a)})).sort((x,y)=>y.s-x.s).slice(0,3);
+  { const seen = new Set();
+    lastResult = crews().filter(c=>!isOver(c) && left(c)>0 && (c.type==="free"||courseById(c.courseId))).map(c=>({c,s:score(c,a)})).sort((x,y)=>y.s-x.s)
+      .filter(({c})=>{ const k=c.courseId||"free"+c.id; if(seen.has(k)) return false; seen.add(k); return true }).slice(0,3).map(({c,s})=>({id:c.id,s})); }
   const type = a.cat==="자유" ? "자유로운 탐험 러너" : a.cat==="GPS아트" ? "아티스트 러너" : a.pace<=330 ? "스피드 러너" : a.cat==="업힐" ? "업힐 러너" : a.vibe.includes("조용히") ? "마이페이스 러너" : a.vibe.includes("친목")||a.vibe.includes("뒤풀이") ? "소셜 러너" : a.pace>=480 ? "새싹 러너" : "밸런스 러너";
   $("#quiz").classList.add("hidden");
   $("#qResult").classList.remove("hidden");
@@ -963,7 +1034,7 @@ form.addEventListener("submit", e=>{
   const base = {
     id: Date.now(), type:cType, name, pace: Math.round(parseFloat(f.get("pace")||6)*60),
     distance: +f.get("distance")||5, start: start.toISOString(),
-    vibes: vibes.length?vibes:["친목"], members:1, capacity:+f.get("capacity")||8, age:`만 ${user.age}세 호스트`, host:user.nick,
+    vibes: vibes.length?vibes:["친목"], members:1, capacity:Math.min(MAX_RUN, Math.max(2, +f.get("capacity")||MAX_RUN)), age:`만 ${user.age}세 호스트`, host:user.nick,
     desc: f.get("desc").trim() || (cType==="free"?"각자 원하는 코스에서 달리고 인증해요!":"함께 달릴 러닝 메이트를 찾아요!"),
   };
   const crew = cType==="fixed"
